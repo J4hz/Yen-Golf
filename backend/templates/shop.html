@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% block title %}Pro Shop — {{ site.site_name }}{% endblock %}
+
+{% block content %}
+
+<section class="page-hero page-hero-sm">
+  <div class="page-hero-content">
+    <h1>YEN Golf Pro Shop</h1>
+    <p>Quality clubs, bags &amp; accessories — delivered in Nairobi or in-store pickup</p>
+  </div>
+</section>
+
+<section class="section-padding bg-light">
+  <div class="container">
+
+    <!-- Category filter + cart button -->
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:2rem;">
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;">
+        <a href="{% url 'shop' %}" class="btn btn-sm {% if not active_category %}btn-primary{% else %}btn-outline{% endif %}">All</a>
+        {% for cat in categories %}
+        <a href="{% url 'shop' %}?category={{ cat.slug }}" class="btn btn-sm {% if active_category.slug == cat.slug %}btn-primary{% else %}btn-outline{% endif %}">{{ cat.name }}</a>
+        {% endfor %}
+      </div>
+      <a href="{% url 'shop-cart' %}" class="btn btn-outline btn-sm" style="position:relative;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        Cart
+        {% if cart_count %}<span class="cart-badge">{{ cart_count }}</span>{% endif %}
+      </a>
+    </div>
+
+    {% if products %}
+    <div class="shop-grid">
+      {% for product in products %}
+      <div class="shop-card fade-up">
+        <a href="{% url 'shop-product' product.slug %}" class="shop-card-img-wrap">
+          {% if product.primary_image %}
+          <img src="{{ product.primary_image.image.url }}" alt="{{ product.primary_image.alt_text|default:product.name }}" class="shop-card-img">
+          {% else %}
+          <div class="shop-card-img shop-card-img-placeholder">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="opacity:.3"><circle cx="12" cy="12" r="10"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+          </div>
+          {% endif %}
+          {% if product.on_sale %}<span class="badge badge-primary shop-sale-badge">Sale</span>{% endif %}
+          {% if not product.in_stock %}<span class="badge shop-oos-badge">Out of Stock</span>{% endif %}
+        </a>
+        <div class="shop-card-body">
+          {% if product.category %}<p class="shop-card-cat">{{ product.category.name }}</p>{% endif %}
+          <h3 class="shop-card-name">
+            <a href="{% url 'shop-product' product.slug %}">{{ product.name }}</a>
+          </h3>
+          {% if product.short_description %}<p class="shop-card-desc">{{ product.short_description }}</p>{% endif %}
+          <div class="shop-card-footer">
+            <div class="shop-card-price">
+              KES {{ product.price|floatformat:"0" }}
+              {% if product.on_sale %}<s class="shop-price-old">KES {{ product.compare_at_price|floatformat:"0" }}</s>{% endif %}
+            </div>
+            {% if product.in_stock %}
+            <form method="post" action="{% url 'shop-cart-add' product.pk %}">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-primary btn-sm">Add to Cart</button>
+            </form>
+            {% else %}
+            <button class="btn btn-outline btn-sm" disabled>Out of Stock</button>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div style="text-align:center;padding:4rem 0;">
+      <h2 style="color:var(--color-gray-600);margin-bottom:.75rem;">No products found</h2>
+      <p style="color:var(--color-gray-500);">Check back soon — new stock arriving regularly.</p>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="cta-inner fade-up">
+    <h2>Need help choosing?</h2>
+    <p>Our coaches can recommend the right equipment for your game and skill level.</p>
+    <div class="cta-btn-group">
+      <a href="{% url 'contact' %}" class="btn btn-white">Talk to a Coach</a>
+      <a href="{% url 'cohort-signup' %}" class="btn btn-gold">Join a Cohort</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

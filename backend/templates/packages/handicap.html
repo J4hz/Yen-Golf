@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Get Your Handicap — {{ site.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero page-hero-sm">
+  <div class="page-hero-content">
+    <h1>Get Your Handicap</h1>
+    <p>Official golf handicap certification through YEN Golf</p>
+  </div>
+</section>
+<section class="section-padding">
+  <div class="container">
+    <div class="welcome-grid">
+      <div class="welcome-text fade-up">
+        <h2>Official Handicap Certification</h2>
+        <p>A golf handicap is your official skill rating — essential for competitive play and course booking. YEN Golf facilitates handicap registration through the Kenya Golf Union.</p>
+        <p style="margin-top:1rem;">Once you complete our training program, our coaches will guide you through the handicap registration process and rounds qualification.</p>
+        <ul class="feature-list" style="margin-top:1.5rem;">
+          <li>Official Kenya Golf Union registration</li>
+          <li>Guided qualifying rounds</li>
+          <li>Professional scoring support</li>
+          <li>Handicap index management</li>
+        </ul>
+        <a href="{% url 'contact' %}" class="btn btn-primary" style="margin-top:1.5rem;">Enquire Now</a>
+      </div>
+      <div class="welcome-img-wrap fade-up">
+        <img src="https://images.unsplash.com/photo-1587466269995-9cf0491605f7?auto=format&fit=crop&w=600&q=80" alt="Golf Handicap" loading="lazy" />
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

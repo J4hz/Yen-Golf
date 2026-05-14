@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block title %}Past Cohorts — {{ site.site_name }}{% endblock %}
+
+{% block content %}
+
+<section class="page-hero page-hero-sm">
+  <div class="page-hero-content">
+    <h1>Our Past Cohorts</h1>
+    <p>A journey through {{ site.stat_cohorts }} successful training programs</p>
+  </div>
+</section>
+
+<section class="section-padding">
+  <div class="container">
+    <div class="grid grid-3">
+      {% for cohort in past_cohorts %}
+      <div class="cohort-card fade-up">
+        <div class="cohort-card-img">
+          {% if cohort.thumbnail %}
+            <img src="{{ cohort.thumbnail.url }}" alt="Cohort {{ cohort.cohort_number }}" loading="lazy" />
+          {% else %}
+            <img src="https://golf.yenafrica.net/assets/images/resource/golfpark-26-03.jpg" alt="Cohort {{ cohort.cohort_number }}" loading="lazy" />
+          {% endif %}
+          <span class="cohort-badge">Cohort {{ cohort.cohort_number }}</span>
+        </div>
+        <div class="cohort-card-body">
+          <h3>{{ cohort.location }}</h3>
+          <div class="cohort-meta">
+            <span>{{ cohort.start_date|date:"F j, Y" }}</span>
+            <span>{{ cohort.number_of_participants }} Participants</span>
+          </div>
+          {% if cohort.description %}<p class="cohort-desc">{{ cohort.description }}</p>{% endif %}
+        </div>
+      </div>
+      {% empty %}
+      <div style="grid-column:1/-1;text-align:center;padding:4rem 0;">
+        <p style="color:var(--color-gray-500);">Cohort history coming soon. Check back after our first cohort!</p>
+        <a href="{% url 'cohort-signup' %}" class="btn btn-primary" style="margin-top:1rem;">Register for Cohort {{ site.current_cohort_number }}</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="cta-inner fade-up">
+    <h2>{{ site.cta_title }}</h2>
+    <p>{{ site.cta_text }}</p>
+    <div class="cta-btn-group">
+      <a href="{% url 'cohort-signup' %}" class="btn btn-gold">Sign Up Now</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

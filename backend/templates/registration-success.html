@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Registration Confirmed — {{ site.site_name }}{% endblock %}
+
+{% block content %}
+<section class="section-padding" style="min-height:70vh;display:flex;align-items:center;">
+  <div class="container">
+    <div style="max-width:36rem;margin:0 auto;text-align:center;">
+      <div class="success-icon">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+      </div>
+      <h1 style="margin:1.5rem 0 0.75rem;">Registration Confirmed!</h1>
+      <p style="color:var(--color-gray-600);margin-bottom:2rem;">
+        Thank you for registering, {% if registration %}{{ registration.full_name }}{% endif %}. We have received your registration and will be in touch with payment details and further information.
+      </p>
+
+      {% if registration %}
+      <div class="card card-body" style="text-align:left;margin-bottom:2rem;">
+        <h3 style="margin-bottom:1rem;font-size:1.1rem;">Registration Summary</h3>
+        <div class="summary-row"><span>Package:</span><strong>{{ registration.package }}</strong></div>
+        <div class="summary-row"><span>Preferred Day:</span><strong>{{ registration.preferred_day }}</strong></div>
+        <div class="summary-row"><span>Email:</span><strong>{{ registration.email }}</strong></div>
+        <div class="summary-row"><span>Phone:</span><strong>{{ registration.phone_number }}</strong></div>
+        <div class="summary-row"><span>Status:</span><strong>{{ registration.get_payment_status_display }}</strong></div>
+      </div>
+      {% endif %}
+
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a href="{% url 'home' %}" class="btn btn-outline">Back to Home</a>
+        <a href="{% url 'cohort-signup' %}" class="btn btn-primary">Register Another</a>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

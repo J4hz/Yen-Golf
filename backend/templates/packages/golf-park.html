@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Golf Park Kenya Package — {{ site.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero page-hero-sm">
+  <div class="page-hero-content">
+    <h1>Golf Park Kenya Package</h1>
+    <p>Affordable weekend golf training in Nairobi</p>
+  </div>
+</section>
+<section class="section-padding">
+  <div class="container">
+    <div class="welcome-grid">
+      <div class="welcome-text fade-up">
+        {% if package %}
+          <h2>{{ package.name }}</h2>
+          <div class="price-tag">KES {{ package.price_kes|floatformat:0 }}</div>
+          <p>{{ package.description }}</p>
+          <ul class="feature-list">
+            <li>Professional golf instruction</li>
+            <li>Equipment rental included</li>
+            <li>Green fees covered</li>
+            <li>Lunch provided on both days</li>
+            <li>{{ package.days_available }}</li>
+            <li>Max {{ package.slots_per_day }} participants per day</li>
+          </ul>
+        {% else %}
+          <h2>Golf Park Kenya Package</h2>
+          <div class="price-tag">KES 8,500</div>
+          <p>Affordable 2-day training package at Golf Park Kenya. Ideal for beginners. Includes equipment rental, professional instruction, and lunch.</p>
+          <ul class="feature-list">
+            <li>Professional golf instruction</li>
+            <li>Equipment rental included</li>
+            <li>Green fees covered</li>
+            <li>Lunch on both days</li>
+            <li>Saturday &amp; Sunday</li>
+            <li>Max 15 participants per day</li>
+          </ul>
+        {% endif %}
+        <a href="{% url 'cohort-signup' %}" class="btn btn-primary" style="margin-top:1.5rem;">Register Now</a>
+      </div>
+      <div class="welcome-img-wrap fade-up">
+        {% if package and package.image %}
+          <img src="{{ package.image.url }}" alt="Golf Park Kenya" loading="lazy" />
+        {% else %}
+          <img src="https://images.unsplash.com/photo-1547153760-18fc67324c98?auto=format&fit=crop&w=600&q=80" alt="Golf Park Kenya" loading="lazy" />
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+<section class="cta-banner">
+  <div class="cta-inner fade-up">
+    <h2>Book Golf Park Kenya Package</h2>
+    <p>Limited spots available. Register today to secure your place.</p>
+    <div class="cta-btn-group">
+      <a href="{% url 'contact' %}" class="btn btn-white">Ask a Question</a>
+      <a href="{% url 'cohort-signup' %}" class="btn btn-gold">Register Now</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

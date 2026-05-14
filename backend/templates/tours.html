@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Golf Tours — {{ site.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero page-hero-sm">
+  <div class="page-hero-content">
+    <h1>Golf Tours</h1>
+    <p>Experience Kenya's finest golf courses</p>
+  </div>
+</section>
+<section class="section-padding">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <h2>Exclusive Golf Tours</h2>
+      <p>We organize premium golf tours to the best courses across Kenya and East Africa.</p>
+    </div>
+    <div class="grid grid-2" style="margin-top:2rem;">
+      {% for tour in tours %}
+      <div class="card card-body fade-up">
+        {% if tour.image %}
+        <img src="{{ tour.image.url }}" alt="{{ tour.title }}" style="width:100%;height:200px;object-fit:cover;border-radius:0.5rem;margin-bottom:1rem;" loading="lazy" />
+        {% endif %}
+        <h3 style="color:var(--color-primary);margin-bottom:0.5rem;">{{ tour.title }}</h3>
+        {% if tour.location %}<p style="color:var(--color-gray-500);font-size:0.85rem;margin-bottom:0.75rem;">{{ tour.location }}</p>{% endif %}
+        <p style="color:var(--color-gray-600);">{{ tour.description }}</p>
+        <a href="{{ tour.url }}" class="btn btn-outline btn-sm" style="margin-top:1rem;">{{ tour.button_text }}</a>
+      </div>
+      {% empty %}
+      <div class="card card-body fade-up">
+        <h3 style="color:var(--color-primary);margin-bottom:0.75rem;">Windsor Golf Hotel</h3>
+        <p style="color:var(--color-gray-600);">A premium 18-hole course set in the heart of Nairobi's leafy suburbs. Experience world-class golf in a stunning environment.</p>
+        <a href="{% url 'cohort-signup' %}" class="btn btn-outline btn-sm" style="margin-top:1rem;">Book Now</a>
+      </div>
+      <div class="card card-body fade-up">
+        <h3 style="color:var(--color-primary);margin-bottom:0.75rem;">Golf Park Kenya</h3>
+        <p style="color:var(--color-gray-600);">An accessible and well-maintained course ideal for beginners and intermediate players looking to improve their game.</p>
+        <a href="{% url 'cohort-signup' %}" class="btn btn-outline btn-sm" style="margin-top:1rem;">Book Now</a>
+      </div>
+      {% endfor %}
+    </div>
+    <div style="text-align:center;margin-top:3rem;">
+      <p style="color:var(--color-gray-500);margin-bottom:1rem;">Looking for a custom tour package?</p>
+      <a href="{% url 'contact' %}" class="btn btn-primary">Get in Touch</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

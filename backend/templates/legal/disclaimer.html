@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Disclaimer — {{ site.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero page-hero-sm"><div class="page-hero-content"><h1>Disclaimer</h1></div></section>
+<section class="section-padding"><div class="container"><div style="max-width:48rem;margin:0 auto;" class="prose fade-up">
+<h2>General Disclaimer</h2><p>The information on this website is provided for general informational purposes only. While we strive to keep information accurate and up to date, YEN Golf makes no warranties about the completeness, accuracy, or reliability of any information on this site.</p>
+<h2>Golf Training</h2><p>Golf is a physical activity. Participation is at your own risk. Consult a medical professional if you have health concerns before joining any training program.</p>
+<h2>External Links</h2><p>This website may contain links to external sites. YEN Golf has no control over the content or privacy practices of those sites.</p>
+<p>For questions, contact <a href="mailto:{{ site.contact_email }}" style="color:var(--color-primary);">{{ site.contact_email }}</a>.</p>
+</div></div></section>
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+{% block title %}Cart — YEN Golf Pro Shop{% endblock %}
+
+{% block content %}
+
+<section class="page-hero page-hero-sm">
+  <div class="page-hero-content">
+    <h1>Your Cart</h1>
+    <p>Review your items before checkout</p>
+  </div>
+</section>
+
+<section class="section-padding bg-light">
+  <div class="container">
+    {% if cart.items %}
+    <div class="cart-layout">
+
+      <!-- Items -->
+      <div class="cart-items">
+        <form method="post" action="{% url 'shop-cart-update' %}">
+          {% csrf_token %}
+          {% for item in cart.items %}
+          <div class="cart-row">
+            {% if item.product.primary_image %}
+            <img src="{{ item.product.primary_image.image.url }}" alt="{{ item.product.name }}" class="cart-item-img">
+            {% else %}
+            <div class="cart-item-img cart-item-img-placeholder"></div>
+            {% endif %}
+            <div class="cart-item-info">
+              <h3 class="cart-item-name">
+                <a href="{% url 'shop-product' item.product.slug %}">{{ item.product.name }}</a>
+              </h3>
+              {% if item.product.category %}<p class="shop-card-cat">{{ item.product.category.name }}</p>{% endif %}
+              <p style="font-weight:700;color:var(--color-primary);">KES {{ item.product.price|floatformat:"0" }}</p>
+            </div>
+            <div class="cart-item-qty">
+              <div style="display:flex;align-items:center;border:1px solid var(--color-gray-300);border-radius:var(--radius);overflow:hidden;">
+                <button type="button" onclick="adjustRow({{ item.product.pk }}, -1)" class="qty-btn">−</button>
+                <input type="number" name="qty_{{ item.product.pk }}" id="qty-{{ item.product.pk }}"
+                       value="{{ item.quantity }}" min="0" max="{{ item.product.stock }}"
+                       style="width:2.75rem;text-align:center;border:none;outline:none;padding:.4rem 0;">
+                <button type="button" onclick="adjustRow({{ item.product.pk }}, 1)" class="qty-btn">+</button>
+              </div>
+              <a href="{% url 'shop-cart-remove' item.product.pk %}" style="font-size:.8rem;color:var(--color-gray-400);margin-top:.4rem;display:block;text-align:center;">Remove</a>
+            </div>
+            <div class="cart-item-total">KES {{ item.line_total|floatformat:"0" }}</div>
+          </div>
+          {% endfor %}
+          <div style="text-align:right;margin-top:.75rem;">
+            <button type="submit" class="btn btn-outline btn-sm">Update Cart</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Summary -->
+      <div class="cart-summary card">
+        <div class="card-body">
+          <h3 style="margin-bottom:1.25rem;">Order Summary</h3>
+          <div style="display:flex;justify-content:space-between;margin-bottom:.6rem;">
+            <span style="color:var(--color-gray-500);">Subtotal</span>
+            <strong>KES {{ cart.subtotal|floatformat:"0" }}</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:1px solid var(--color-gray-200);">
+            <span style="color:var(--color-gray-500);">Delivery</span>
+            <span style="color:var(--color-gray-500);font-size:.85rem;">Calculated at checkout</span>
+          </div>
+          <a href="{% url 'shop-checkout' %}" class="btn btn-primary btn-full btn-lg">Proceed to Checkout</a>
+          <a href="{% url 'shop' %}" class="btn btn-outline btn-full" style="margin-top:.75rem;">Continue Shopping</a>
+        </div>
+      </div>
+
+    </div>
+    {% else %}
+    <div style="text-align:center;padding:4rem 0;">
+      <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--color-gray-300)" stroke-width="1.5" style="margin:0 auto 1.5rem;display:block;"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+      <h2 style="color:var(--color-gray-600);margin-bottom:.75rem;">Your cart is empty</h2>
+      <p style="color:var(--color-gray-500);margin-bottom:2rem;">Browse our pro shop to find the perfect clubs and accessories.</p>
+      <a href="{% url 'shop' %}" class="btn btn-primary">Shop Now</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<script>
+function adjustRow(pid, delta) {
+  var input = document.getElementById('qty-' + pid);
+  var val = parseInt(input.value) + delta;
+  var max = parseInt(input.max) || 99;
+  input.value = Math.max(0, Math.min(max, val));
+}
+</script>
+
+{% endblock %}

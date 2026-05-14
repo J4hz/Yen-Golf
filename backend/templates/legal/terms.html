@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Terms of Service — {{ site.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero page-hero-sm"><div class="page-hero-content"><h1>Terms of Service</h1><p>Last updated: January 2025</p></div></section>
+<section class="section-padding"><div class="container"><div style="max-width:48rem;margin:0 auto;" class="prose fade-up">
+<h2>1. Acceptance of Terms</h2><p>By registering for YEN Golf programs or using our website, you agree to these terms of service.</p>
+<h2>2. Registration & Payment</h2><p>Registration is confirmed only upon receipt of full payment. Places are limited and allocated on a first-come, first-served basis.</p>
+<h2>3. Cancellations & Refunds</h2><p>Cancellations made 7 or more days before the cohort start date are eligible for a full refund. Cancellations within 7 days are non-refundable but may be transferred to a future cohort.</p>
+<h2>4. Health & Safety</h2><p>Participants must be in good health and disclose any medical conditions that may affect participation. YEN Golf reserves the right to refuse participation if safety is a concern.</p>
+<h2>5. Liability</h2><p>YEN Golf is not liable for any personal injury, loss, or damage suffered during training sessions, except where caused by gross negligence on our part.</p>
+<h2>6. Photography</h2><p>YEN Golf may photograph or film training sessions for marketing purposes. By participating, you consent to the use of your image in marketing materials.</p>
+<h2>Contact</h2><p>For questions about these terms, contact us at <a href="mailto:{{ site.contact_email }}" style="color:var(--color-primary);">{{ site.contact_email }}</a>.</p>
+</div></div></section>
+{% endblock %}

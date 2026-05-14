@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Django
+backend/db.sqlite3
+backend/media/
+backend/staticfiles/
+backend/*.log
+backend/.env
+backend/local_settings.py
+
+# Virtual environments
+venv/
+env/
+.venv/
+.env/
+
+# Node
+node_modules/
+frontend/node_modules/
+frontend-html/node_modules/
+dist/
+.cache/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# IDE & OS
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Claude Code
+.claude/

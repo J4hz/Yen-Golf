@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Corporate Golf Package — {{ site.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero page-hero-sm">
+  <div class="page-hero-content">
+    <h1>Corporate Golf Package</h1>
+    <p>Premium team-building and executive golf experiences</p>
+  </div>
+</section>
+<section class="section-padding">
+  <div class="container">
+    <div class="welcome-grid">
+      <div class="welcome-text fade-up">
+        {% if package %}
+          <h2>{{ package.name }}</h2>
+          <p>{{ package.description }}</p>
+        {% else %}
+          <h2>Corporate Package</h2>
+          <p>Bring your team together for an unforgettable golf experience. Our corporate packages are tailored for executive networking, team building, and client entertainment at Kenya's top golf venues.</p>
+        {% endif %}
+        <ul class="feature-list" style="margin-top:1.5rem;">
+          <li>Customized group training sessions</li>
+          <li>Exclusive venue hire options</li>
+          <li>Professional photography available</li>
+          <li>Catering and refreshments included</li>
+          <li>Team-building activities</li>
+          <li>Tournament organization for your team</li>
+        </ul>
+        <a href="{% url 'contact' %}" class="btn btn-primary" style="margin-top:1.5rem;">Get a Custom Quote</a>
+      </div>
+      <div class="welcome-img-wrap fade-up">
+        {% if package and package.image %}
+          <img src="{{ package.image.url }}" alt="Corporate Package" loading="lazy" />
+        {% else %}
+          <img src="https://images.unsplash.com/photo-1611270629969-0b1c1f8c8c4e?auto=format&fit=crop&w=600&q=80" alt="Corporate Package" loading="lazy" />
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+<section class="cta-banner">
+  <div class="cta-inner fade-up">
+    <h2>Ready to Book a Corporate Event?</h2>
+    <p>Contact us for a tailored package that fits your team's needs and budget.</p>
+    <div class="cta-btn-group">
+      <a href="{% url 'contact' %}" class="btn btn-white">Contact Us</a>
+      <a href="tel:{{ site.contact_phone }}" class="btn btn-gold">{{ site.contact_phone }}</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

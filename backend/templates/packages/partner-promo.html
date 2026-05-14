@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Partner Promo — {{ site.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero page-hero-sm">
+  <div class="page-hero-content">
+    <h1>Partner Promotion</h1>
+    <p>Special packages for YEN Golf partners and sponsors</p>
+  </div>
+</section>
+<section class="section-padding">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <h2>Partner With YEN Golf</h2>
+      <p>Join our growing network of partners and help grow golf in Kenya</p>
+    </div>
+    <div class="grid grid-2" style="margin-top:2rem;">
+      <div class="card card-body fade-up">
+        <h3 style="color:var(--color-primary);margin-bottom:0.75rem;">Sponsorship</h3>
+        <p>Sponsor a cohort or tournament and get your brand in front of Kenya's growing golf community.</p>
+        <a href="{% url 'contact' %}" class="btn btn-outline btn-sm" style="margin-top:1rem;">Enquire</a>
+      </div>
+      <div class="card card-body fade-up">
+        <h3 style="color:var(--color-primary);margin-bottom:0.75rem;">Venue Partnership</h3>
+        <p>Host YEN Golf cohorts at your venue and benefit from increased foot traffic and community engagement.</p>
+        <a href="{% url 'contact' %}" class="btn btn-outline btn-sm" style="margin-top:1rem;">Enquire</a>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:2rem;">
+      <a href="{% url 'contact' %}" class="btn btn-primary">Contact Us to Partner</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

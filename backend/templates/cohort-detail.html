@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}{% if cohort %}Cohort {{ cohort.cohort_number }}{% else %}Cohort Detail{% endif %} — {{ site.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero page-hero-sm">
+  <div class="page-hero-content">
+    {% if cohort %}
+      <h1>Cohort {{ cohort.cohort_number }}</h1>
+      <p>{{ cohort.location }}</p>
+    {% else %}
+      <h1>Cohort Not Found</h1>
+    {% endif %}
+  </div>
+</section>
+<section class="section-padding">
+  <div class="container">
+    {% if cohort %}
+    <div class="welcome-grid">
+      <div class="welcome-text fade-up">
+        <h2>Cohort {{ cohort.cohort_number }} — {{ cohort.location }}</h2>
+        <div style="display:flex;gap:2rem;margin:1rem 0;flex-wrap:wrap;">
+          <div><strong style="color:var(--color-primary);">Date</strong><br>{{ cohort.start_date|date:"F j, Y" }}{% if cohort.end_date %} — {{ cohort.end_date|date:"F j, Y" }}{% endif %}</div>
+          <div><strong style="color:var(--color-primary);">Participants</strong><br>{{ cohort.number_of_participants }}</div>
+        </div>
+        {% if cohort.description %}<p>{{ cohort.description }}</p>{% endif %}
+        <a href="{% url 'cohort-signup' %}" class="btn btn-primary" style="margin-top:1.5rem;">Join the Next Cohort</a>
+      </div>
+      <div class="welcome-img-wrap fade-up">
+        {% if cohort.thumbnail %}
+          <img src="{{ cohort.thumbnail.url }}" alt="Cohort {{ cohort.cohort_number }}" loading="lazy" />
+        {% else %}
+          <img src="https://images.unsplash.com/photo-1593115044863-aa18c31c8d47?auto=format&fit=crop&w=600&q=80" alt="Cohort {{ cohort.cohort_number }}" loading="lazy" />
+        {% endif %}
+      </div>
+    </div>
+    {% else %}
+    <div style="text-align:center;padding:4rem 0;">
+      <h2>Cohort Not Found</h2>
+      <p style="color:var(--color-gray-500);margin:1rem 0;">The cohort you're looking for doesn't exist.</p>
+      <a href="{% url 'cohorts' %}" class="btn btn-primary">View All Cohorts</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

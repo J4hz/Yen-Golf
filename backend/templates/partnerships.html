@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Partnerships — {{ site.site_name }}{% endblock %}
+
+{% block content %}
+
+<section class="page-hero page-hero-sm">
+  <div class="page-hero-content">
+    <h1>Our Partners</h1>
+    <p>Organizations supporting golf excellence in Kenya</p>
+  </div>
+</section>
+
+<section class="section-padding">
+  <div class="container">
+    <div class="grid grid-3">
+      {% for partner in partners %}
+      <div class="card card-body fade-up" style="text-align:center;">
+        {% if partner.logo %}
+          <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" loading="lazy" style="max-height:80px;object-fit:contain;margin:0 auto 1rem;" />
+        {% endif %}
+        <h3>{{ partner.name }}</h3>
+        {% if partner.description %}<p style="color:var(--color-gray-600);margin:0.5rem 0;">{{ partner.description }}</p>{% endif %}
+        {% if partner.website %}
+        <a href="{{ partner.website }}" target="_blank" rel="noopener" class="btn btn-outline btn-sm" style="margin-top:1rem;">Visit Website</a>
+        {% endif %}
+      </div>
+      {% empty %}
+      <div style="grid-column:1/-1;text-align:center;padding:4rem 0;">
+        <p style="color:var(--color-gray-500);">Partner information coming soon.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="cta-inner fade-up">
+    <h2>Become a Partner</h2>
+    <p>Interested in partnering with YEN Golf? We'd love to connect.</p>
+    <div class="cta-btn-group">
+      <a href="{% url 'contact' %}" class="btn btn-white">Contact Us</a>
+      <a href="{% url 'package-partner-promo' %}" class="btn btn-gold">Partner Packages</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

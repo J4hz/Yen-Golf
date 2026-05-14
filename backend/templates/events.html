@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block title %}Events & Tournaments — {{ site.site_name }}{% endblock %}
+
+{% block content %}
+
+<section class="page-hero page-hero-sm">
+  <div class="page-hero-content">
+    <h1>Events &amp; Tournaments</h1>
+    <p>Upcoming golf tournaments and charity events</p>
+  </div>
+</section>
+
+<section class="section-padding">
+  <div class="container">
+    {% if tournaments %}
+    <div class="grid grid-2">
+      {% for tournament in tournaments %}
+      <div class="card fade-up">
+        {% if tournament.image %}
+        <div class="card-img" style="background-image:url('{{ tournament.image.url }}');height:180px;background-size:cover;background-position:center;border-radius:var(--radius-md) var(--radius-md) 0 0;"></div>
+        {% endif %}
+        <div class="card-body">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;">
+            <div>
+              <h3 style="margin-bottom:0.25rem;">{{ tournament.name }}</h3>
+              <p style="color:var(--color-gray-500);font-size:0.9rem;">{{ tournament.date|date:"F j, Y" }}{% if tournament.location %} · {{ tournament.location }}{% endif %}</p>
+            </div>
+            {% if tournament.is_registration_open and not tournament.registration_closed and not tournament.is_full %}
+            <span class="badge badge-primary">Open</span>
+            {% else %}
+            <span class="badge" style="background:var(--color-gray-200);color:var(--color-gray-600);">Closed</span>
+            {% endif %}
+          </div>
+
+          {% if tournament.description %}
+          <p style="color:var(--color-gray-600);margin-bottom:1rem;">{{ tournament.description|truncatewords:30 }}</p>
+          {% endif %}
+
+          <div style="display:flex;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.25rem;font-size:0.9rem;color:var(--color-gray-500);">
+            {% if tournament.format %}<span>Format: {{ tournament.format }}</span>{% endif %}
+            <span>Entry: KES {{ tournament.entry_fee|floatformat:"0" }}</span>
+            <span>Spots: {{ tournament.get_available_spots }} remaining</span>
+          </div>
+
+          {% if tournament.tee_start_time %}
+          <p style="font-size:0.85rem;color:var(--color-gray-500);margin-bottom:1rem;">
+            Tee times: {{ tournament.tee_start_time|time:"H:i" }} – {{ tournament.tee_end_time|time:"H:i" }}
+            (every {{ tournament.tee_interval_minutes }} min)
+          </p>
+          {% endif %}
+
+          {% if tournament.is_registration_open and not tournament.registration_closed and not tournament.is_full %}
+          <a href="{% url 'tournament-register' tournament.pk %}" class="btn btn-primary btn-sm">Register Now</a>
+          {% else %}
+          <button class="btn btn-outline btn-sm" disabled>Registration Closed</button>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div style="text-align:center;padding:4rem 0;">
+      <h2 style="color:var(--color-gray-700);margin-bottom:1rem;">No Upcoming Events</h2>
+      <p style="color:var(--color-gray-500);margin-bottom:2rem;">
+        Our next event will be announced soon. Sign up to our newsletter to stay updated.
+      </p>
+      <a href="{% url 'newsletters' %}" class="btn btn-primary">View Newsletters</a>
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="cta-inner fade-up">
+    <h2>Want to Organize a Tournament?</h2>
+    <p>We partner with organizations to host charity golf tournaments and corporate events.</p>
+    <div class="cta-btn-group">
+      <a href="{% url 'contact' %}" class="btn btn-white">Contact Us</a>
+      <a href="{% url 'package-partner-promo' %}" class="btn btn-gold">Partner With Us</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}FAQ — {{ site.site_name }}{% endblock %}
+{% block content %}
+<section class="page-hero page-hero-sm">
+  <div class="page-hero-content">
+    <h1>Frequently Asked Questions</h1>
+    <p>Everything you need to know about YEN Golf programs</p>
+  </div>
+</section>
+<section class="section-padding">
+  <div class="container">
+    <div style="max-width:48rem;margin:0 auto;">
+      {% for faq in faqs %}
+      <div class="faq-item fade-up">
+        <button class="faq-question">{{ faq.question }}<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-answer"><p>{{ faq.answer }}</p></div>
+      </div>
+      {% empty %}
+      <div class="faq-item fade-up">
+        <button class="faq-question">Who is YEN Golf for?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-answer"><p>YEN Golf is for anyone who wants to learn or improve their golf game. Our cohort programs cater to absolute beginners as well as experienced players looking to refine their technique.</p></div>
+      </div>
+      <div class="faq-item fade-up">
+        <button class="faq-question">How long is a cohort?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-answer"><p>Our standard cohort runs over one weekend (Saturday and Sunday). You can join multiple cohorts to continue developing your skills over time.</p></div>
+      </div>
+      <div class="faq-item fade-up">
+        <button class="faq-question">What is included in the package price?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-answer"><p>Package prices include professional golf instruction, equipment rental, green fees, and lunch on both training days. For the Windsor Hotel package, this is comprehensive at KES 15,000. The Golf Park Kenya package is available at KES 8,500.</p></div>
+      </div>
+      <div class="faq-item fade-up">
+        <button class="faq-question">Do I need to have my own golf equipment?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-answer"><p>No. Equipment rental is included in all our cohort packages. If you have your own clubs, you're welcome to bring them.</p></div>
+      </div>
+      <div class="faq-item fade-up">
+        <button class="faq-question">How do I pay for the cohort?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-answer"><p>After submitting your registration form, our team will contact you with M-Pesa payment details. Payment must be completed before the cohort starts.</p></div>
+      </div>
+      <div class="faq-item fade-up">
+        <button class="faq-question">Can corporates book for a whole team?<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+        <div class="faq-answer"><p>Yes! We offer corporate packages designed for teams and executive events. Please <a href="{% url 'contact' %}" style="color:var(--color-primary);">contact us</a> for a custom quote or view our <a href="{% url 'package-corporate' %}" style="color:var(--color-primary);">corporate package</a> details.</p></div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+<section class="cta-banner">
+  <div class="cta-inner fade-up">
+    <h2>Still have questions?</h2>
+    <p>Our team is happy to help with any other queries you may have.</p>
+    <div class="cta-btn-group">
+      <a href="{% url 'contact' %}" class="btn btn-white">Contact Us</a>
+      <a href="{% url 'cohort-signup' %}" class="btn btn-gold">Sign Up Now</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

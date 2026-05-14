@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}About — {{ site.site_name }}{% endblock %}
+
+{% block content %}
+
+<section class="page-hero page-hero-sm">
+  <div class="page-hero-content">
+    <h1>{{ site.about_title }}</h1>
+    <p>{{ site.about_subtitle }}</p>
+  </div>
+</section>
+
+<section class="section-padding">
+  <div class="container">
+    <div class="welcome-grid">
+      <div class="welcome-text fade-up">
+        <h2>{{ site.about_title }}</h2>
+        <p>{{ site.about_content }}</p>
+        <a href="{% url 'cohort-signup' %}" class="btn btn-primary" style="margin-top:1.5rem;">Join a Cohort</a>
+      </div>
+      <div class="welcome-img-wrap fade-up">
+        {% if site.about_image %}
+          <img src="{{ site.about_image.url }}" alt="About YEN Golf" loading="lazy" />
+        {% else %}
+          <img src="https://golf.yenafrica.net/assets/images/banner/wingroup.jpg" alt="About YEN Golf" loading="lazy" />
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if site.about_mission or site.about_vision %}
+<section class="section-padding bg-light">
+  <div class="container">
+    <div class="grid grid-2">
+      {% if site.about_mission %}
+      <div class="card card-body fade-up">
+        <h3 style="color:var(--color-primary);margin-bottom:1rem;">Our Mission</h3>
+        <p>{{ site.about_mission }}</p>
+      </div>
+      {% endif %}
+      {% if site.about_vision %}
+      <div class="card card-body fade-up">
+        <h3 style="color:var(--color-primary);margin-bottom:1rem;">Our Vision</h3>
+        <p>{{ site.about_vision }}</p>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-number" data-count="{{ site.stat_participants }}" data-suffix="+" data-duration="2000">0</span>
+        <span class="stat-label">Participants Trained</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="{{ site.stat_tournaments }}" data-duration="1500">0</span>
+        <span class="stat-label">Tournaments Organized</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="{{ site.stat_cohorts }}" data-duration="2000">0</span>
+        <span class="stat-label">Cohorts Completed</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="{{ site.stat_years }}" data-suffix="+" data-duration="1000">0</span>
+        <span class="stat-label">Years of Excellence</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="cta-inner fade-up">
+    <h2>{{ site.cta_title }}</h2>
+    <p>{{ site.cta_text }}</p>
+    <div class="cta-btn-group">
+      <a href="{% url 'contact' %}" class="btn btn-white">Contact Us</a>
+      <a href="{% url 'cohort-signup' %}" class="btn btn-gold">Sign Up Now</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

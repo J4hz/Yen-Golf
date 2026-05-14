@@ -1,0 +1,334 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ site.site_name }} — {{ site.tagline }}{% endblock %}
+
+{% block content %}
+
+<!-- ============================================================
+     HERO SLIDER
+     ============================================================ -->
+<section class="hero-slider">
+  {% if slides %}
+    {% for slide in slides %}
+    <div class="hero-slide {% if forloop.first %}active{% endif %}">
+      <img class="hero-slide-img" src="{{ slide.image.url }}" alt="{{ slide.title }}" />
+      <div class="hero-slide-overlay"></div>
+      <div class="hero-slide-content">
+        <p class="hero-subtitle">{{ slide.subtitle }}</p>
+        <h1>{{ slide.title }}</h1>
+        {% if slide.description %}<p>{{ slide.description }}</p>{% endif %}
+        <a href="{{ slide.cta_url }}" class="btn btn-gold hero-btn">{{ slide.cta_text }}</a>
+      </div>
+    </div>
+    {% endfor %}
+  {% else %}
+    <!-- Fallback slides when no slides are added via admin -->
+    <div class="hero-slide active">
+      <img class="hero-slide-img"
+           src="https://images.unsplash.com/photo-1593115044863-aa18c31c8d47?auto=format&fit=crop&w=2000&q=80"
+           alt="Transform Your Golf Game" />
+      <div class="hero-slide-overlay"></div>
+      <div class="hero-slide-content">
+        <p class="hero-subtitle">Professional Training at Windsor Golf Hotel</p>
+        <h1>Transform Your Golf Game</h1>
+        <p>Join Cohort {{ site.current_cohort_number }} and learn from Kenya's best golf instructors</p>
+        <a href="{% url 'cohort-signup' %}" class="btn btn-gold hero-btn">Join Cohort {{ site.current_cohort_number }}</a>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <img class="hero-slide-img"
+           src="https://images.unsplash.com/photo-1546456083-0252be5b50e8?auto=format&fit=crop&w=2000&q=80"
+           alt="Corporate Golf Packages" />
+      <div class="hero-slide-overlay"></div>
+      <div class="hero-slide-content">
+        <p class="hero-subtitle">Team Building &amp; Executive Training</p>
+        <h1>Corporate Golf Packages</h1>
+        <p>Elevate your team with premium golf experiences</p>
+        <a href="{% url 'package-corporate' %}" class="btn btn-gold hero-btn">Learn More</a>
+      </div>
+    </div>
+    <div class="hero-slide">
+      <img class="hero-slide-img"
+           src="https://images.unsplash.com/photo-1587466269995-9cf0491605f7?auto=format&fit=crop&w=2000&q=80"
+           alt="Upcoming Tournaments" />
+      <div class="hero-slide-overlay"></div>
+      <div class="hero-slide-content">
+        <p class="hero-subtitle">Bible Society of Kenya Charity Event</p>
+        <h1>Upcoming Tournaments</h1>
+        <p>Register for our next tournament at Windsor Golf Hotel</p>
+        <a href="{% url 'events' %}" class="btn btn-gold hero-btn">Register Now</a>
+      </div>
+    </div>
+  {% endif %}
+
+  <button class="hero-prev" aria-label="Previous">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+  </button>
+  <button class="hero-next" aria-label="Next">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+  </button>
+  <div class="hero-dots" id="hero-dots"></div>
+</section>
+
+<!-- ============================================================
+     QUICK LINKS
+     ============================================================ -->
+<section class="section-padding bg-light">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <h2>Get Started with YEN Golf</h2>
+      <p>Choose your path to golf excellence with our specialized programs</p>
+    </div>
+    <div class="grid grid-4">
+      {% if quick_links %}
+        {% for ql in quick_links %}
+        <a href="{{ ql.url }}" class="quick-card fade-up">
+          <div class="quick-card-img">
+            {% if ql.image %}
+              <img src="{{ ql.image.url }}" alt="{{ ql.title }}" loading="lazy" />
+            {% else %}
+              <img src="https://golf.yenafrica.net/assets/images/resource/golfpark-26-03.jpg" alt="{{ ql.title }}" loading="lazy" />
+            {% endif %}
+          </div>
+          <div class="quick-card-body">
+            <h3>{{ ql.title }}</h3>
+            <p>{{ ql.description }}</p>
+            <span class="btn btn-outline btn-sm btn-full">{{ ql.button_text }}</span>
+          </div>
+        </a>
+        {% endfor %}
+      {% else %}
+        <a href="{% url 'cohort-signup' %}" class="quick-card fade-up">
+          <div class="quick-card-img">
+            <img src="https://golf.yenafrica.net/assets/images/resource/golfpark-26-03.jpg" alt="Cohort Training" loading="lazy" />
+          </div>
+          <div class="quick-card-body">
+            <h3>Cohort Training</h3>
+            <p>Join our weekend golf training programs</p>
+            <span class="btn btn-outline btn-sm btn-full">Learn More</span>
+          </div>
+        </a>
+        <a href="{% url 'about' %}" class="quick-card fade-up">
+          <div class="quick-card-img">
+            <img src="https://golf.yenafrica.net/assets/images/resource/congratulations.jpg" alt="Foundation" loading="lazy" />
+          </div>
+          <div class="quick-card-body">
+            <h3>Foundation</h3>
+            <p>Support youth golf development in Kenya</p>
+            <span class="btn btn-outline btn-sm btn-full">Learn More</span>
+          </div>
+        </a>
+        <a href="{% url 'events' %}" class="quick-card fade-up">
+          <div class="quick-card-img">
+            <img src="https://golf.yenafrica.net/assets/images/resource/biblesociety.jpg" alt="Charity Tournament" loading="lazy" />
+          </div>
+          <div class="quick-card-body">
+            <h3>Charity Tournament</h3>
+            <p>Participate in our fundraising events</p>
+            <span class="btn btn-outline btn-sm btn-full">Learn More</span>
+          </div>
+        </a>
+        <a href="{% url 'package-handicap' %}" class="quick-card fade-up">
+          <div class="quick-card-img">
+            <img src="https://golf.yenafrica.net/assets/images/resource/handicup2025.jpg" alt="Get Handicap" loading="lazy" />
+          </div>
+          <div class="quick-card-body">
+            <h3>Get Your Handicap</h3>
+            <p>Official handicap certification</p>
+            <span class="btn btn-outline btn-sm btn-full">Learn More</span>
+          </div>
+        </a>
+      {% endif %}
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     WELCOME SECTION
+     ============================================================ -->
+<section class="section-padding">
+  <div class="container">
+    <div class="welcome-grid">
+      <div class="welcome-text fade-up">
+        <h2>{{ site.welcome_title }}</h2>
+        <p>{{ site.welcome_text_1 }}</p>
+        {% if site.welcome_text_2 %}<p>{{ site.welcome_text_2 }}</p>{% endif %}
+        {% if site.welcome_text_3 %}<p>{{ site.welcome_text_3 }}</p>{% endif %}
+        <a href="{% url 'about' %}" class="btn btn-primary" style="margin-top:1.5rem;">
+          About YEN Golf
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      <div class="welcome-img-wrap fade-up">
+        {% if site.welcome_image %}
+          <img src="{{ site.welcome_image.url }}" alt="YEN Golf Training" loading="lazy" />
+        {% else %}
+          <img src="https://golf.yenafrica.net/assets/images/resource/golfpark-26-03.jpg" alt="YEN Golf Training" loading="lazy" />
+        {% endif %}
+        {% if site.welcome_badge %}
+        <div class="welcome-badge">{{ site.welcome_badge }}</div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     STATS
+     ============================================================ -->
+<section class="stats-section">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-number" data-count="{{ site.stat_participants }}" data-suffix="+" data-duration="2000">0</span>
+        <span class="stat-label">Participants Trained</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="{{ site.stat_tournaments }}" data-duration="1500">0</span>
+        <span class="stat-label">Tournaments Organized</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="{{ site.stat_cohorts }}" data-duration="2000">0</span>
+        <span class="stat-label">Cohorts Completed</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" data-count="{{ site.stat_years }}" data-suffix="+" data-duration="1000">0</span>
+        <span class="stat-label">Years of Excellence</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     PAST COHORTS
+     ============================================================ -->
+<section class="section-padding bg-light">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <h2>Our Past Cohorts</h2>
+      <p>See the journey of our successful training programs</p>
+    </div>
+    <div class="grid grid-3">
+      {% for cohort in past_cohorts %}
+      <a href="{% url 'cohorts' %}" class="cohort-card fade-up">
+        <div class="cohort-card-img">
+          {% if cohort.thumbnail %}
+            <img src="{{ cohort.thumbnail.url }}" alt="Cohort {{ cohort.cohort_number }}" loading="lazy" />
+          {% else %}
+            <img src="https://golf.yenafrica.net/assets/images/resource/golfpark-26-03.jpg" alt="Cohort {{ cohort.cohort_number }}" loading="lazy" />
+          {% endif %}
+          <span class="cohort-badge">Cohort {{ cohort.cohort_number }}</span>
+        </div>
+        <div class="cohort-card-body">
+          <h3>{{ cohort.location }}</h3>
+          <div class="cohort-meta">
+            <span>{{ cohort.start_date|date:"F j, Y" }}</span>
+            <span>{{ cohort.number_of_participants }} Participants</span>
+          </div>
+          {% if cohort.description %}<p class="cohort-desc">{{ cohort.description }}</p>{% endif %}
+        </div>
+      </a>
+      {% empty %}
+      <div class="empty-state" style="grid-column:1/-1;text-align:center;padding:3rem 0;">
+        <p style="color:var(--color-gray-500);">Cohort history coming soon.</p>
+      </div>
+      {% endfor %}
+    </div>
+    <div style="text-align:center;margin-top:2.5rem;">
+      <a href="{% url 'cohorts' %}" class="btn btn-primary">View All Cohorts</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================
+     TESTIMONIALS
+     ============================================================ -->
+{% if testimonials %}
+<section class="testimonials-section">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <h2>What Our Participants Say</h2>
+      <p>Real experiences from our golf training community</p>
+    </div>
+    <div class="testimonials-track" id="testimonials-track">
+      {% for t in testimonials %}
+      <div class="testimonial-item">
+        <div class="testimonial-card">
+          {% if t.photo %}
+            <img class="testimonial-photo" src="{{ t.photo.url }}" alt="{{ t.name }}" loading="lazy" />
+          {% else %}
+            <div class="testimonial-avatar">{{ t.name|first }}</div>
+          {% endif %}
+          <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="testimonial-quote">"{{ t.quote }}"</p>
+          <div class="testimonial-name">{{ t.name }}</div>
+          <div class="testimonial-company">
+            {% if t.company %}{{ t.company }}{% endif %}
+            {% if t.cohort_number %}&bull; Cohort {{ t.cohort_number }}{% endif %}
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="testimonial-nav">
+      <button class="testimonial-arrow" id="testimonial-prev" aria-label="Previous">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="testimonial-dots" id="testimonial-dots"></div>
+      <button class="testimonial-arrow" id="testimonial-next" aria-label="Next">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ============================================================
+     PARTNERS
+     ============================================================ -->
+{% if partners %}
+<section class="section-padding">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <h2>Our Partners</h2>
+      <p>Trusted organizations supporting golf excellence in Kenya</p>
+    </div>
+    <div class="partners-grid">
+      {% for partner in partners %}
+      <div class="partner-item fade-up">
+        {% if partner.logo %}
+          <img src="{{ partner.logo.url }}" alt="{{ partner.name }}" loading="lazy" />
+        {% else %}
+          <span class="partner-name-text">{{ partner.name }}</span>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<!-- ============================================================
+     CTA BANNER
+     ============================================================ -->
+<section class="cta-banner">
+  <div class="cta-inner fade-up">
+    <h2>{{ site.cta_title }}</h2>
+    <p>{{ site.cta_text }}</p>
+    <div class="cta-btn-group">
+      {% if site.contact_phone %}
+      <a href="tel:{{ site.contact_phone }}" class="btn btn-white">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        {{ site.contact_phone }}
+      </a>
+      {% endif %}
+      <a href="{% url 'cohort-signup' %}" class="btn btn-gold">
+        Sign Up Now
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

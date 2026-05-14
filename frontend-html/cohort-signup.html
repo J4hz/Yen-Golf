@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cohort Sign Up — YEN Golf</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body class="page-content">
+
+<!-- HERO -->
+<section class="page-hero page-hero-sm" style="background:linear-gradient(135deg,var(--color-primary),var(--color-primary-hover));color:#fff;">
+  <div class="page-hero-content">
+    <h1>Join Cohort 106</h1>
+    <p>Transform your golf game with our weekend training program</p>
+  </div>
+</section>
+
+<!-- MULTI-STEP FORM -->
+<section class="section-padding bg-bg-light" id="cohort-signup">
+  <div class="container">
+
+    <!-- Steps bar -->
+    <div class="steps-bar">
+      <div class="step-circle active" id="step-circle-1">1</div>
+      <div class="step-line" id="step-line-1"></div>
+      <div class="step-circle" id="step-circle-2">2</div>
+      <div class="step-line" id="step-line-2"></div>
+      <div class="step-circle" id="step-circle-3">3</div>
+    </div>
+
+    <!-- Step labels -->
+    <div style="display:flex;justify-content:center;gap:0;margin-bottom:2rem;">
+      <div style="width:2.5rem;text-align:center;font-size:0.75rem;color:var(--color-gray-500);">Package</div>
+      <div style="width:4rem;"></div>
+      <div style="width:2.5rem;text-align:center;font-size:0.75rem;color:var(--color-gray-500);">Details</div>
+      <div style="width:4rem;"></div>
+      <div style="width:2.5rem;text-align:center;font-size:0.75rem;color:var(--color-gray-500);">Payment</div>
+    </div>
+
+    <!-- ---- Step 1: Package Selection ---- -->
+    <div class="step-panel active" id="step-panel-1">
+      <div style="text-align:center;margin-bottom:2rem;">
+        <h2 style="font-size:1.5rem;font-weight:600;">Choose Package</h2>
+        <p style="color:var(--color-gray-600);">Select your training program</p>
+      </div>
+
+      <!--
+        API: GET /packages/
+        const res = await fetch('http://localhost:8000/api/packages/');
+        const packages = await res.json();
+      -->
+      <div class="grid grid-2" style="max-width:56rem;margin:0 auto;">
+
+        <div class="package-card"
+             data-pkg-id="1" data-pkg-name="Windsor Golf Hotel"
+             data-pkg-price="15000" data-pkg-days="Saturday, Sunday">
+          <div class="package-header">
+            <div class="package-name">Windsor Golf Hotel</div>
+            <div class="package-price">KES 15,000</div>
+          </div>
+          <div class="package-detail">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Max 12 participants per day
+          </div>
+          <div class="package-detail">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Saturday &amp; Sunday
+          </div>
+          <div class="package-detail">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Windsor Golf Hotel &amp; Country Club
+          </div>
+          <p class="package-desc">
+            Premium 2-day training package at Windsor Golf Hotel with world-class facilities,
+            expert instructors, equipment, lunch, and green fees included.
+          </p>
+          <button class="btn btn-outline btn-full package-select-btn"
+                  data-pkg-id="1" data-pkg-name="Windsor Golf Hotel"
+                  data-pkg-price="15000" data-pkg-days="Saturday,Sunday">
+            Select Package
+          </button>
+        </div>
+
+        <div class="package-card"
+             data-pkg-id="2" data-pkg-name="Golf Park Kenya"
+             data-pkg-price="8500" data-pkg-days="Saturday, Sunday">
+          <div class="package-header">
+            <div class="package-name">Golf Park Kenya</div>
+            <div class="package-price">KES 8,500</div>
+          </div>
+          <div class="package-detail">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Max 15 participants per day
+          </div>
+          <div class="package-detail">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Saturday &amp; Sunday
+          </div>
+          <div class="package-detail">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Golf Park Kenya, Nairobi
+          </div>
+          <p class="package-desc">
+            Affordable 2-day training package at Golf Park Kenya. Ideal for beginners.
+            Includes equipment rental, professional instruction, and lunch.
+          </p>
+          <button class="btn btn-outline btn-full package-select-btn"
+                  data-pkg-id="2" data-pkg-name="Golf Park Kenya"
+                  data-pkg-price="8500" data-pkg-days="Saturday,Sunday">
+            Select Package
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- Step 2: Personal Details ---- -->
+    <div class="step-panel" id="step-panel-2">
+      <div style="text-align:center;margin-bottom:2rem;">
+        <h2 style="font-size:1.5rem;font-weight:600;">Your Details</h2>
+        <p style="color:var(--color-gray-600);">Tell us about yourself</p>
+      </div>
+
+      <div style="max-width:40rem;margin:0 auto;">
+        <div class="card card-body-lg">
+          <form id="step2-form">
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="fullName">Full Name *</label>
+                <input class="form-input" type="text" id="fullName" name="fullName" placeholder="John Doe" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="email">Email Address *</label>
+                <input class="form-input" type="email" id="email" name="email" placeholder="john@example.com" required />
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="phoneNumber">Phone Number *</label>
+                <input class="form-input" type="tel" id="phoneNumber" name="phoneNumber" placeholder="+254 XXX XXX XXX" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="preferredDay">Preferred Day *</label>
+                <select class="form-select" id="preferredDay" name="preferredDay" required>
+                  <option value="">Select a day</option>
+                  <option value="Saturday">Saturday</option>
+                  <option value="Sunday">Sunday</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-group">
+                <label class="form-label" for="company">Company</label>
+                <input class="form-input" type="text" id="company" name="company" placeholder="Your company name" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profession">Profession</label>
+                <input class="form-input" type="text" id="profession" name="profession" placeholder="Your profession" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="referralSource">How did you hear about us?</label>
+              <select class="form-select" id="referralSource" name="referralSource">
+                <option value="">Select an option</option>
+                <option value="social_media">Social Media</option>
+                <option value="friend">Friend/Colleague</option>
+                <option value="website">Website</option>
+                <option value="email">Email Newsletter</option>
+                <option value="event">Event</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="additionalNotes">Additional Notes</label>
+              <textarea class="form-textarea" id="additionalNotes" name="additionalNotes"
+                        placeholder="Any special requirements or questions..."></textarea>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:1rem;margin-top:1rem;">
+              <button type="button" id="back-to-1" class="btn btn-outline">
+                ← Back
+              </button>
+              <button type="submit" class="btn btn-primary">
+                Continue to Payment →
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- ---- Step 3: Payment ---- -->
+    <div class="step-panel" id="step-panel-3">
+      <div style="text-align:center;margin-bottom:2rem;">
+        <h2 style="font-size:1.5rem;font-weight:600;">Complete Payment</h2>
+        <p style="color:var(--color-gray-600);">Complete your registration</p>
+      </div>
+
+      <div style="max-width:36rem;margin:0 auto;">
+        <div class="card card-body-lg" style="text-align:center;">
+          <div style="width:4rem;height:4rem;background:rgba(45,80,22,0.1);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24"
+                 fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+              <line x1="1" y1="10" x2="23" y2="10"/>
+            </svg>
+          </div>
+          <h3 style="font-family:var(--font-playfair);font-size:1.5rem;font-weight:600;margin-bottom:1rem;">Complete Your Registration</h3>
+
+          <div class="payment-summary">
+            <h4 style="font-weight:600;margin-bottom:1rem;text-align:left;">Registration Summary</h4>
+            <div class="payment-row">
+              <span>Name:</span>
+              <strong id="summary-name">—</strong>
+            </div>
+            <div class="payment-row">
+              <span>Email:</span>
+              <strong id="summary-email">—</strong>
+            </div>
+            <div class="payment-row">
+              <span>Phone:</span>
+              <strong id="summary-phone">—</strong>
+            </div>
+            <div class="payment-row">
+              <span>Preferred Day:</span>
+              <strong id="summary-day">—</strong>
+            </div>
+            <div class="payment-row" style="border-top:1px solid var(--color-gray-300);padding-top:0.75rem;margin-top:0.5rem;">
+              <span>Package:</span>
+              <strong id="summary-package">—</strong>
+            </div>
+            <div class="payment-row">
+              <span>Total Amount:</span>
+              <strong id="summary-price" style="color:var(--color-primary);font-size:1.25rem;">—</strong>
+            </div>
+          </div>
+
+          <button id="mpesa-btn" class="btn btn-gold btn-full btn-lg">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                 fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="1" y="4" width="22" height="16" rx="2" ry="2"/>
+              <line x1="1" y1="10" x2="23" y2="10"/>
+            </svg>
+            Pay with M-Pesa
+          </button>
+          <p style="color:var(--color-gray-500);font-size:0.8rem;margin-top:0.75rem;">
+            You will receive an M-Pesa STK push on your phone to complete payment.
+          </p>
+
+          <div style="margin-top:1.5rem;">
+            <button id="back-to-2" class="btn btn-outline">← Back to Details</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script src="./js/components.js"></script>
+<script src="./js/main.js"></script>
+</body>
+</html>

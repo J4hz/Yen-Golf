@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Newsletters — YEN Golf</title>
+  <link rel="stylesheet" href="./styles/main.css" />
+</head>
+<body class="page-content">
+
+<!-- HERO -->
+<section class="page-hero page-hero-sm">
+  <div class="page-hero-content">
+    <h1>YEN Golf Newsletters</h1>
+    <p>Stay up to date with the latest news, events, and golf tips</p>
+  </div>
+</section>
+
+<!--
+  API: GET /newsletters/
+  const res = await fetch('http://localhost:8000/api/newsletters/');
+  const newsletters = await res.json();
+-->
+<section class="section-padding">
+  <div class="container">
+    <div class="section-heading fade-up">
+      <h2>Past Issues</h2>
+      <p>Catch up on our previous newsletters</p>
+    </div>
+
+    <div class="grid grid-3">
+
+      <div class="newsletter-card fade-up">
+        <div class="newsletter-card-img">
+          <img src="https://images.unsplash.com/photo-1593115044863-aa18c31c8d47?auto=format&fit=crop&w=400&h=240&q=80"
+               alt="Newsletter January 2025" loading="lazy" />
+        </div>
+        <div class="newsletter-card-body">
+          <span class="newsletter-issue">Issue #14</span>
+          <h3>YEN Golf Newsletter — January 2025</h3>
+          <p style="color:var(--color-gray-500);font-size:0.8rem;margin-bottom:0.5rem;">January 1, 2025</p>
+          <p>New year, new golf goals! Announcing Cohort 106 dates, our tournament calendar, and tips for improving your swing in 2025.</p>
+        </div>
+      </div>
+
+      <div class="newsletter-card fade-up">
+        <div class="newsletter-card-img">
+          <img src="https://images.unsplash.com/photo-1547153760-18fc67324c98?auto=format&fit=crop&w=400&h=240&q=80"
+               alt="Newsletter December 2024" loading="lazy" />
+        </div>
+        <div class="newsletter-card-body">
+          <span class="newsletter-issue">Issue #13</span>
+          <h3>YEN Golf Newsletter — December 2024</h3>
+          <p style="color:var(--color-gray-500);font-size:0.8rem;margin-bottom:0.5rem;">December 1, 2024</p>
+          <p>Year in review: Celebrating 105 cohorts, tournament highlights, and a message from our founder as we close out an incredible year.</p>
+        </div>
+      </div>
+
+      <div class="newsletter-card fade-up">
+        <div class="newsletter-card-img">
+          <img src="https://images.unsplash.com/photo-1535131684832-9219178c7c5c?auto=format&fit=crop&w=400&h=240&q=80"
+               alt="Newsletter November 2024" loading="lazy" />
+        </div>
+        <div class="newsletter-card-body">
+          <span class="newsletter-issue">Issue #12</span>
+          <h3>YEN Golf Newsletter — November 2024</h3>
+          <p style="color:var(--color-gray-500);font-size:0.8rem;margin-bottom:0.5rem;">November 1, 2024</p>
+          <p>Post-tournament wrap up, the story behind Cohort 101, partner spotlights, and upcoming events for December.</p>
+        </div>
+      </div>
+
+      <div class="newsletter-card fade-up">
+        <div class="newsletter-card-img">
+          <img src="https://images.unsplash.com/photo-1587466269995-9cf0491605f7?auto=format&fit=crop&w=400&h=240&q=80"
+               alt="Newsletter October 2024" loading="lazy" />
+        </div>
+        <div class="newsletter-card-body">
+          <span class="newsletter-issue">Issue #11</span>
+          <h3>YEN Golf Newsletter — October 2024</h3>
+          <p style="color:var(--color-gray-500);font-size:0.8rem;margin-bottom:0.5rem;">October 1, 2024</p>
+          <p>Golf Park Kenya expansion, introducing the new handicap program, and profiles of our top-performing cohort graduates.</p>
+        </div>
+      </div>
+
+      <div class="newsletter-card fade-up">
+        <div class="newsletter-card-img">
+          <img src="https://images.unsplash.com/photo-1611270629969-0b1c1f8c8c4e?auto=format&fit=crop&w=400&h=240&q=80"
+               alt="Newsletter September 2024" loading="lazy" />
+        </div>
+        <div class="newsletter-card-body">
+          <span class="newsletter-issue">Issue #10</span>
+          <h3>YEN Golf Newsletter — September 2024</h3>
+          <p style="color:var(--color-gray-500);font-size:0.8rem;margin-bottom:0.5rem;">September 1, 2024</p>
+          <p>Special edition on corporate golf: how leading Kenyan companies are using golf for executive development and team building.</p>
+        </div>
+      </div>
+
+      <div class="newsletter-card fade-up">
+        <div class="newsletter-card-img">
+          <img src="https://images.unsplash.com/photo-1546456083-0252be5b50e8?auto=format&fit=crop&w=400&h=240&q=80"
+               alt="Newsletter August 2024" loading="lazy" />
+        </div>
+        <div class="newsletter-card-body">
+          <span class="newsletter-issue">Issue #9</span>
+          <h3>YEN Golf Newsletter — August 2024</h3>
+          <p style="color:var(--color-gray-500);font-size:0.8rem;margin-bottom:0.5rem;">August 1, 2024</p>
+          <p>Halfway through 2024: recap of all tournaments, cohort achievements, and announcing our end-of-year golf tour to Mombasa.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIBE -->
+<section class="section-padding bg-bg-light">
+  <div class="container">
+    <div style="max-width:36rem;margin:0 auto;text-align:center;" class="fade-up">
+      <h2 style="font-family:var(--font-playfair);font-size:clamp(1.75rem,3vw,2.25rem);font-weight:700;margin-bottom:1rem;">
+        Subscribe to Our Newsletter
+      </h2>
+      <p style="color:var(--color-gray-600);margin-bottom:2rem;">
+        Get monthly updates on cohorts, tournaments, golf tips, and exclusive offers delivered to your inbox.
+      </p>
+      <!--
+        API: POST /newsletter-subscribe/
+        await fetch('http://localhost:8000/api/newsletter-subscribe/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email }),
+        });
+      -->
+      <form id="subscribe-form" style="display:flex;gap:0.75rem;flex-wrap:wrap;justify-content:center;">
+        <input type="email" name="email" class="form-input" placeholder="your@email.com"
+               required style="max-width:20rem;flex:1;" />
+        <button type="submit" class="btn btn-primary">Subscribe</button>
+      </form>
+      <p style="color:var(--color-gray-500);font-size:0.8rem;margin-top:0.75rem;">
+        No spam. Unsubscribe anytime.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script src="./js/components.js"></script>
+<script src="./js/main.js"></script>
+<script>
+  document.getElementById('subscribe-form').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const email = this.querySelector('[name="email"]').value;
+    if (email) {
+      showToast('Thank you for subscribing! Check your inbox for a confirmation email.', 'success');
+      this.reset();
+    }
+  });
+</script>
+</body>
+</html>

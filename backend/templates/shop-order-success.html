@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block title %}Order Confirmed — YEN Golf Pro Shop{% endblock %}
+
+{% block content %}
+<section class="section-padding" style="min-height:70vh;display:flex;align-items:center;">
+  <div class="container">
+    <div style="max-width:38rem;margin:0 auto;text-align:center;">
+      <div class="card card-lg fade-up">
+        <div class="card-body-lg">
+          <div style="width:4rem;height:4rem;background:var(--color-primary);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h1 style="margin-bottom:.5rem;">Order Placed!</h1>
+          <p style="color:var(--color-gray-500);margin-bottom:2rem;">
+            Thank you, {{ order.full_name }}. A confirmation has been sent to <strong>{{ order.email }}</strong>.
+          </p>
+
+          <div style="background:var(--color-gray-50);border-radius:var(--radius-md);padding:1.5rem;text-align:left;margin-bottom:2rem;">
+            <p style="font-weight:700;margin-bottom:1rem;font-size:.9rem;text-transform:uppercase;letter-spacing:.05em;">Order #{{ order.id|stringformat:"s"|slice:":8"|upper }}</p>
+
+            {% for item in order.items.all %}
+            <div style="display:flex;justify-content:space-between;padding:.4rem 0;border-bottom:1px solid var(--color-gray-200);">
+              <span>{{ item.product_name }} ×{{ item.quantity }}</span>
+              <strong>KES {{ item.line_total|floatformat:"0" }}</strong>
+            </div>
+            {% endfor %}
+
+            <div style="display:flex;justify-content:space-between;margin-top:.75rem;">
+              <span style="color:var(--color-gray-500);">Subtotal</span>
+              <span>KES {{ order.subtotal|floatformat:"0" }}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:.25rem;">
+              <span style="color:var(--color-gray-500);">Delivery</span>
+              <span>{% if order.delivery_charge %}KES {{ order.delivery_charge|floatformat:"0" }}{% else %}Free{% endif %}</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;margin-top:.5rem;padding-top:.5rem;border-top:2px solid var(--color-gray-200);font-size:1.05rem;">
+              <strong>Total</strong>
+              <strong style="color:var(--color-primary);">KES {{ order.total|floatformat:"0" }}</strong>
+            </div>
+
+            <div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--color-gray-200);font-size:.875rem;color:var(--color-gray-600);">
+              {% if order.delivery_type == 'pickup' %}
+              <strong>Pickup:</strong> Runda Mall, Kiambu Road, Nairobi
+              {% else %}
+              <strong>Delivery to:</strong> {{ order.delivery_address }}
+              {% if order.delivery_zone %} ({{ order.delivery_zone.name }}){% endif %}
+              {% endif %}
+            </div>
+          </div>
+
+          {% if order.payment_status == 'completed' %}
+          <p style="color:#16a34a;margin-bottom:1.5rem;">Payment received. We will prepare your order shortly.</p>
+          {% else %}
+          <p style="color:var(--color-gray-600);margin-bottom:1.5rem;">
+            Please complete your Paystack payment to confirm the order.
+            Call us on <a href="tel:{{ site.contact_phone }}" style="color:var(--color-primary);">{{ site.contact_phone }}</a> if you need help.
+          </p>
+          {% endif %}
+
+          <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+            <a href="{% url 'shop' %}" class="btn btn-primary">Continue Shopping</a>
+            <a href="{% url 'home' %}" class="btn btn-outline">Home</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Testimonials — {{ site.site_name }}{% endblock %}
+
+{% block content %}
+
+<section class="page-hero page-hero-sm">
+  <div class="page-hero-content">
+    <h1>What Our Participants Say</h1>
+    <p>Real experiences from our golf training community</p>
+  </div>
+</section>
+
+<section class="section-padding">
+  <div class="container">
+    <div class="grid grid-3">
+      {% for t in testimonials %}
+      <div class="testimonial-card-full fade-up">
+        {% if t.photo %}
+          <img class="testimonial-photo" src="{{ t.photo.url }}" alt="{{ t.name }}" loading="lazy" />
+        {% else %}
+          <div class="testimonial-avatar">{{ t.name|first }}</div>
+        {% endif %}
+        <div class="testimonial-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="testimonial-quote">"{{ t.quote }}"</p>
+        <div class="testimonial-name">{{ t.name }}</div>
+        <div class="testimonial-company">
+          {% if t.company %}{{ t.company }}{% endif %}
+          {% if t.cohort_number %}&bull; Cohort {{ t.cohort_number }}{% endif %}
+        </div>
+      </div>
+      {% empty %}
+      <div style="grid-column:1/-1;text-align:center;padding:4rem 0;">
+        <p style="color:var(--color-gray-500);">Testimonials coming soon.</p>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="cta-inner fade-up">
+    <h2>{{ site.cta_title }}</h2>
+    <p>{{ site.cta_text }}</p>
+    <div class="cta-btn-group">
+      <a href="{% url 'cohort-signup' %}" class="btn btn-gold">Sign Up Now</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

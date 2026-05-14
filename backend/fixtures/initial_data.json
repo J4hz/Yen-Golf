@@ -1,0 +1,214 @@
+[
+    {
+        "model": "core.sitesettings",
+        "pk": 1,
+        "fields": {
+            "site_name": "YEN Golf",
+            "contact_email": "golf@yenafrica.net",
+            "contact_phone": "+254 722 123 456",
+            "contact_address": "Runda Mall, Kiambu Road, Nairobi, Kenya",
+            "facebook_url": "https://facebook.com/yengolf",
+            "twitter_url": "https://twitter.com/yengolf",
+            "instagram_url": "https://instagram.com/yengolf",
+            "linkedin_url": "https://linkedin.com/company/yengolf",
+            "current_cohort_number": 106,
+            "next_cohort_date": "2026-04-24",
+            "meta_description": "YEN Golf - Professional golf training and tournaments in Kenya. Join our cohorts and learn from the best.",
+            "meta_keywords": "golf, training, kenya, nairobi, cohorts, tournaments"
+        }
+    },
+    {
+        "model": "cohorts.cohortpackage",
+        "pk": 1,
+        "fields": {
+            "name": "Windsor Golf Hotel Package",
+            "package_type": "windsor",
+            "location": "Windsor Golf Hotel, Nairobi",
+            "price_kes": 33500,
+            "current_cohort_number": 106,
+            "start_date": "2026-04-24",
+            "end_date": "2026-04-26",
+            "days_available": "Friday, Saturday, Sunday",
+            "slots_per_day": 12,
+            "description": "Premium golf training package at the prestigious Windsor Golf Hotel. Includes 3 days of intensive training, equipment rental, and lunch.",
+            "is_active": true
+        }
+    },
+    {
+        "model": "cohorts.cohortpackage",
+        "pk": 2,
+        "fields": {
+            "name": "Golf Park Kenya Package",
+            "package_type": "golf_park",
+            "location": "Golf Park Kenya, Nairobi",
+            "price_kes": 28500,
+            "current_cohort_number": 106,
+            "start_date": "2026-04-24",
+            "end_date": "2026-04-26",
+            "days_available": "Saturday, Sunday",
+            "slots_per_day": 12,
+            "description": "Affordable golf training package at Golf Park Kenya. Includes 2 days of training and equipment rental.",
+            "is_active": true
+        }
+    },
+    {
+        "model": "tournaments.tournament",
+        "pk": 1,
+        "fields": {
+            "name": "Bible Society of Kenya Charity Tournament",
+            "description": "Annual charity golf tournament supporting the Bible Society of Kenya. Open to all golfers with valid handicaps.",
+            "date": "2026-05-29",
+            "time": "07:30:00",
+            "location": "Windsor Golf Hotel",
+            "entry_fee": 5000,
+            "max_participants": 120,
+            "current_participants": 45,
+            "registration_deadline": "2026-05-25",
+            "is_registration_open": true,
+            "format": "Stableford",
+            "handicap_required": true,
+            "contact_person": "John Doe",
+            "contact_phone": "+254 722 123 456",
+            "contact_email": "golf@yenafrica.net",
+            "is_active": true
+        }
+    },
+    {
+        "model": "tournaments.tournament",
+        "pk": 2,
+        "fields": {
+            "name": "Lulu Memorial Library Tournament",
+            "description": "Corporate golf tournament raising funds for the Lulu Memorial Library project.",
+            "date": "2026-05-22",
+            "time": "08:00:00",
+            "location": "Golf Park Kenya",
+            "entry_fee": 7500,
+            "max_participants": 100,
+            "current_participants": 30,
+            "registration_deadline": "2026-05-18",
+            "is_registration_open": true,
+            "format": "Stroke Play",
+            "handicap_required": false,
+            "contact_person": "Jane Smith",
+            "contact_phone": "+254 722 123 456",
+            "contact_email": "golf@yenafrica.net",
+            "is_active": true
+        }
+    },
+    {
+        "model": "core.testimonial",
+        "pk": 1,
+        "fields": {
+            "name": "Michael Johnson",
+            "quote": "YEN Golf transformed my game from beginner to confident player in just one weekend. The instructors are world-class!",
+            "company": "Tech Innovations Ltd",
+            "cohort_number": 105,
+            "is_featured": true
+        }
+    },
+    {
+        "model": "core.testimonial",
+        "pk": 2,
+        "fields": {
+            "name": "Sarah Williams",
+            "quote": "The Windsor Golf Hotel package was worth every penny. Professional training, beautiful course, and great networking opportunities.",
+            "company": "Marketing Solutions Kenya",
+            "cohort_number": 104,
+            "is_featured": true
+        }
+    },
+    {
+        "model": "core.testimonial",
+        "pk": 3,
+        "fields": {
+            "name": "David Kimani",
+            "quote": "As a complete beginner, I was nervous about joining, but the YEN Golf team made me feel welcome and confident.",
+            "company": "Freelance Consultant",
+            "cohort_number": 103,
+            "is_featured": false
+        }
+    },
+    {
+        "model": "core.partner",
+        "pk": 1,
+        "fields": {
+            "name": "Windsor Golf Hotel",
+            "website": "https://windsorgolfhotel.com",
+            "description": "Premier golf destination and training facility in Nairobi",
+            "order": 1,
+            "is_active": true
+        }
+    },
+    {
+        "model": "core.partner",
+        "pk": 2,
+        "fields": {
+            "name": "Golf Park Kenya",
+            "website": "https://golfparkkenya.com",
+            "description": "Affordable golf training and practice facilities",
+            "order": 2,
+            "is_active": true
+        }
+    },
+    {
+        "model": "core.pastcohort",
+        "pk": 1,
+        "fields": {
+            "cohort_number": 105,
+            "location": "Windsor Golf Hotel",
+            "start_date": "2026-03-15",
+            "end_date": "2026-03-17",
+            "number_of_participants": 36,
+            "description": "Successful cohort with participants from various corporate backgrounds",
+            "is_active": true
+        }
+    },
+    {
+        "model": "core.pastcohort",
+        "pk": 2,
+        "fields": {
+            "cohort_number": 104,
+            "location": "Golf Park Kenya",
+            "start_date": "2026-02-20",
+            "end_date": "2026-02-22",
+            "number_of_participants": 24,
+            "description": "Weekend cohort focused on beginners and intermediate players",
+            "is_active": true
+        }
+    },
+    {
+        "model": "core.newsletter",
+        "pk": 1,
+        "fields": {
+            "title": "YEN Golf Quarterly Newsletter - Q1 2026",
+            "issue_number": 1,
+            "published_date": "2026-04-01",
+            "external_url": "https://golf.yenafrica.net/newsletters/q1-2026",
+            "is_active": true
+        }
+    },
+    {
+        "model": "core.mediaarticle",
+        "pk": 1,
+        "fields": {
+            "title": "YEN Golf Launches New Corporate Training Program",
+            "publication": "Business Daily Kenya",
+            "publication_date": "2026-03-10",
+            "excerpt": "YEN Golf introduces specialized corporate training packages designed for team building and executive development.",
+            "external_url": "https://businessdailyafrica.com/yen-golf-corporate-training",
+            "is_featured": true
+        }
+    },
+    {
+        "model": "core.mediaarticle",
+        "pk": 2,
+        "fields": {
+            "title": "Weekend Warriors: How Nairobi Professionals are Learning Golf",
+            "publication": "Nation Media Group",
+            "publication_date": "2026-02-15",
+            "excerpt": "Feature on YEN Golf's popular weekend training programs transforming Nairobi's corporate landscape.",
+            "external_url": "https://nation.africa/weekend-warriors-golf-training",
+            "is_featured": false
+        }
+    }
+]

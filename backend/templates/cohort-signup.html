@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Cohort Sign Up — {{ site.site_name }}{% endblock %}
+
+{% block content %}
+
+<section class="page-hero page-hero-sm">
+  <div class="page-hero-content">
+    <h1>Join Cohort {{ site.current_cohort_number }}</h1>
+    <p>Transform your golf game with our weekend training program</p>
+  </div>
+</section>
+
+<section class="section-padding bg-light">
+  <div class="container">
+    <div style="max-width:52rem;margin:0 auto;">
+
+
+<div class="card card-lg">
+        <div class="card-body-lg">
+          <h2 style="margin-bottom:0.5rem;">Registration Form</h2>
+          <p style="color:var(--color-gray-500);margin-bottom:2rem;">Fill in your details to register for the upcoming cohort</p>
+
+          <form method="post" novalidate>
+            {% csrf_token %}
+
+            <!-- Package -->
+            <div class="form-section">
+              <h3 class="form-section-title">Choose Your Package</h3>
+              <div class="form-group">
+                {{ form.package.label_tag }}
+                {{ form.package }}
+                {% if form.package.errors %}<p class="form-error">{{ form.package.errors.0 }}</p>{% endif %}
+              </div>
+            </div>
+
+            <!-- Personal details -->
+            <div class="form-section">
+              <h3 class="form-section-title">Personal Details</h3>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label">Full Name *</label>
+                  {{ form.full_name }}
+                  {% if form.full_name.errors %}<p class="form-error">{{ form.full_name.errors.0 }}</p>{% endif %}
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Email Address *</label>
+                  {{ form.email }}
+                  {% if form.email.errors %}<p class="form-error">{{ form.email.errors.0 }}</p>{% endif %}
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label">Phone Number *</label>
+                  {{ form.phone_number }}
+                  {% if form.phone_number.errors %}<p class="form-error">{{ form.phone_number.errors.0 }}</p>{% endif %}
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Preferred Day *</label>
+                  {{ form.preferred_day }}
+                  {% if form.preferred_day.errors %}<p class="form-error">{{ form.preferred_day.errors.0 }}</p>{% endif %}
+                </div>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label class="form-label">Company</label>
+                  {{ form.company }}
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Profession</label>
+                  {{ form.profession }}
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">How did you hear about us?</label>
+                {{ form.referral_source }}
+              </div>
+            </div>
+
+            <!-- Notes -->
+            <div class="form-section">
+              <div class="form-group">
+                <label class="form-label">Additional Notes</label>
+                {{ form.additional_notes }}
+              </div>
+            </div>
+
+            <!-- Packages summary -->
+            <div class="packages-info">
+              {% for pkg in packages %}
+              <div class="pkg-info-card">
+                <div class="pkg-info-name">{{ pkg.name }}</div>
+                <div class="pkg-info-price">KES {{ pkg.price_kes|floatformat:0 }}</div>
+                <div class="pkg-info-detail">{{ pkg.days_available }} &bull; Max {{ pkg.slots_per_day }} per day</div>
+                <div class="pkg-info-desc">{{ pkg.description|truncatewords:20 }}</div>
+              </div>
+              {% endfor %}
+            </div>
+
+            <div style="margin-top:2rem;">
+              <button type="submit" class="btn btn-primary btn-full btn-lg">
+                Submit Registration
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+              <p style="text-align:center;color:var(--color-gray-500);font-size:0.85rem;margin-top:1rem;">
+                Payment arrangements will be communicated after submission.
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
