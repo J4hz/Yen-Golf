@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Gallery — {{ site.site_name }}{% endblock %}
+
+{% block content %}
+
+<section class="page-hero page-hero-sm">
+  <div class="page-hero-content">
+    <h1>Gallery</h1>
+    <p>Tournaments, cohorts, and milestones</p>
+  </div>
+</section>
+
+<section class="section-padding">
+  <div class="container">
+
+    <!-- Filter tabs -->
+    <div class="gallery-filters">
+      <a href="{% url 'gallery' %}" class="gallery-filter-btn {% if not active_type %}active{% endif %}">All</a>
+      <a href="{% url 'gallery' %}?type=tournament" class="gallery-filter-btn {% if active_type == 'tournament' %}active{% endif %}">Tournaments</a>
+      <a href="{% url 'gallery' %}?type=cohort" class="gallery-filter-btn {% if active_type == 'cohort' %}active{% endif %}">Cohorts</a>
+      <a href="{% url 'gallery' %}?type=milestone" class="gallery-filter-btn {% if active_type == 'milestone' %}active{% endif %}">Milestones</a>
+    </div>
+
+    {% if albums %}
+    <div class="gallery-grid">
+      {% for album in albums %}
+      <a href="{% url 'gallery-album' album.slug %}" class="gallery-card fade-up">
+        <div class="gallery-card-img">
+          {% if album.cover %}
+          <img src="{{ album.cover.url }}" alt="{{ album.title }}" loading="lazy">
+          {% else %}
+          <div class="gallery-card-placeholder">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          </div>
+          {% endif %}
+          <span class="gallery-card-badge gallery-badge-{{ album.album_type }}">{{ album.get_album_type_display }}</span>
+          <span class="gallery-card-count">{{ album.photo_count }} photos</span>
+        </div>
+        <div class="gallery-card-body">
+          <h3>{{ album.title }}</h3>
+          <p class="gallery-card-date">{{ album.date|date:"F Y" }}</p>
+          {% if album.description %}
+          <p class="gallery-card-desc">{{ album.description|truncatewords:15 }}</p>
+          {% endif %}
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div style="text-align:center;padding:4rem 0;">
+      <h2 style="color:var(--color-gray-700);margin-bottom:1rem;">No Albums Yet</h2>
+      <p style="color:var(--color-gray-500);">Check back soon — we're adding photos from our events and cohorts.</p>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<section class="cta-banner">
+  <div class="cta-inner fade-up">
+    <h2>Be Part of the Story</h2>
+    <p>Join a cohort or tournament and create your own memories on the course.</p>
+    <div class="cta-btn-group">
+      <a href="{% url 'cohort-signup' %}" class="btn btn-white">Join a Cohort</a>
+      <a href="{% url 'events' %}" class="btn btn-gold">View Events</a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

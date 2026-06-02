@@ -71,6 +71,7 @@
       <a href="{% url 'events' %}" class="nav-link {% if request.resolver_match.url_name == 'events' %}active{% endif %}">Events</a>
       <a href="{% url 'tours' %}" class="nav-link {% if request.resolver_match.url_name == 'tours' %}active{% endif %}">Tours</a>
       <a href="{% url 'shop' %}" class="nav-link {% if request.resolver_match.url_name == 'shop' %}active{% endif %}">Pro Shop</a>
+      <a href="{% url 'gallery' %}" class="nav-link {% if request.resolver_match.url_name == 'gallery' or request.resolver_match.url_name == 'gallery-album' %}active{% endif %}">Gallery</a>
       <a href="{% url 'about' %}" class="nav-link {% if request.resolver_match.url_name == 'about' %}active{% endif %}">About</a>
       <a href="{% url 'contact' %}" class="nav-link {% if request.resolver_match.url_name == 'contact' %}active{% endif %}">Contact</a>
     </div>
@@ -121,6 +122,7 @@
       <a href="{% url 'events' %}" class="mobile-nav-link">Events</a>
       <a href="{% url 'tours' %}" class="mobile-nav-link">Tours</a>
       <a href="{% url 'shop' %}" class="mobile-nav-link">Pro Shop</a>
+      <a href="{% url 'gallery' %}" class="mobile-nav-link">Gallery</a>
       <a href="{% url 'about' %}" class="mobile-nav-link">About</a>
       <a href="{% url 'contact' %}" class="mobile-nav-link">Contact</a>
 

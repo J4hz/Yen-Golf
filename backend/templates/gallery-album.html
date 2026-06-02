@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+
+{% block title %}{{ album.title }} — Gallery — {{ site.site_name }}{% endblock %}
+
+{% block content %}
+
+<section class="page-hero page-hero-sm">
+  <div class="page-hero-content">
+    <p style="font-size:0.9rem;opacity:0.7;margin-bottom:0.5rem;">
+      <a href="{% url 'gallery' %}" style="color:inherit;text-decoration:underline;">Gallery</a>
+      &rsaquo; {{ album.get_album_type_display }}
+    </p>
+    <h1>{{ album.title }}</h1>
+    <p>{{ album.date|date:"F j, Y" }}{% if album.description %} &mdash; {{ album.description }}{% endif %}</p>
+  </div>
+</section>
+
+<section class="section-padding">
+  <div class="container">
+
+    {% if photos %}
+    <div class="album-grid">
+      {% for photo in photos %}
+      <div class="album-photo fade-up" onclick="openLightbox({{ forloop.counter0 }})">
+        <img src="{{ photo.image.url }}" alt="{{ photo.caption|default:album.title }}" loading="lazy">
+        {% if photo.caption %}<div class="album-photo-caption">{{ photo.caption }}</div>{% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <div style="text-align:center;padding:4rem 0;">
+      <p style="color:var(--color-gray-500);">No photos in this album yet.</p>
+    </div>
+    {% endif %}
+
+    <div style="text-align:center;margin-top:3rem;">
+      <a href="{% url 'gallery' %}" class="btn btn-outline">&larr; Back to Gallery</a>
+    </div>
+
+  </div>
+</section>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+  <button class="lightbox-prev" onclick="event.stopPropagation();moveLightbox(-1)">&#8249;</button>
+  <div class="lightbox-content" onclick="event.stopPropagation()">
+    <img id="lightbox-img" src="" alt="">
+    <p id="lightbox-caption" class="lightbox-caption"></p>
+  </div>
+  <button class="lightbox-next" onclick="event.stopPropagation();moveLightbox(1)">&#8250;</button>
+</div>
+
+{% block extra_scripts %}
+<script>
+  const photos = [
+    {% for photo in photos %}{"src":"{{ photo.image.url }}","caption":"{{ photo.caption|escapejs }}"}{% if not forloop.last %},{% endif %}{% endfor %}
+  ];
+  let current = 0;
+
+  function openLightbox(i) {
+    current = i;
+    updateLightbox();
+    document.getElementById('lightbox').classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('active');
+    document.body.style.overflow = '';
+  }
+  function moveLightbox(dir) {
+    current = (current + dir + photos.length) % photos.length;
+    updateLightbox();
+  }
+  function updateLightbox() {
+    document.getElementById('lightbox-img').src = photos[current].src;
+    document.getElementById('lightbox-caption').textContent = photos[current].caption;
+  }
+  document.addEventListener('keydown', e => {
+    if (!document.getElementById('lightbox').classList.contains('active')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') moveLightbox(-1);
+    if (e.key === 'ArrowRight') moveLightbox(1);
+  });
+</script>
+{% endblock %}
+
+{% endblock %}

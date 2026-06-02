@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     'cloudinary_storage',
     'cloudinary',
     'rest_framework',
+    'gallery',
     'corsheaders',
     'cohorts',
     'tournaments',
@@ -148,6 +149,13 @@ UNFOLD = {
                     {"title": "FAQs",             "icon": "quiz",            "link": "/admin/core/faq/"},
                     {"title": "Golf Tours",       "icon": "tour",            "link": "/admin/core/golftour/"},
                     {"title": "Contact Messages", "icon": "mail",            "link": "/admin/core/contactmessage/"},
+                ],
+            },
+            {
+                "title": "Gallery",
+                "separator": True,
+                "items": [
+                    {"title": "Albums",  "icon": "photo_library", "link": "/admin/gallery/galleryalbum/"},
                 ],
             },
             {

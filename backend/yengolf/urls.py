@@ -22,6 +22,7 @@ urlpatterns = [
     path('', include('tournaments.page_urls')),
     path('', include('payments.page_urls')),
     path('', include('shop.urls')),
+    path('', include('gallery.urls')),
     path('', include('core.urls')),
 ]
 
