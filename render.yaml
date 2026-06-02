@@ -22,11 +22,11 @@ services:
           name: yengolf-db
           property: connectionString
       - key: CLOUDINARY_URL
-        sync: false
+        value: cloudinary://752119997366874:wKJCxktoJQdlDfSBBAZgMAatOyA@dcl5hwubp
       - key: ALLOWED_HOSTS
-        sync: false
+        value: yengolf-backend.onrender.com
       - key: CORS_ALLOWED_ORIGINS
-        sync: false
+        value: https://yengolf-backend.onrender.com
       - key: MPESA_ENV
         value: sandbox
       - key: MPESA_CONSUMER_KEY
@@ -34,11 +34,11 @@ services:
       - key: MPESA_CONSUMER_SECRET
         sync: false
       - key: MPESA_SHORTCODE
-        sync: false
+        value: "174379"
       - key: MPESA_PASSKEY
-        sync: false
+        value: bfb279f9aa9bdbcf158e97dd71a467cd2e0c893059b10f78e6b72ada1ed2c919
       - key: SITE_BASE_URL
-        sync: false
+        value: https://yengolf-backend.onrender.com
       - key: EMAIL_HOST
         value: smtp.gmail.com
       - key: EMAIL_PORT
