@@ -2,11 +2,7 @@ from rest_framework import viewsets
 from rest_framework.response import Response
 from django.shortcuts import render, redirect
 from django.contrib import messages
-from django.http import JsonResponse
-from django.views.decorators.csrf import csrf_exempt
-from django.views.decorators.http import require_POST
 from django import forms
-import json
 
 from .models import (
     Testimonial, Partner, Newsletter, MediaArticle,
@@ -205,30 +201,3 @@ def legal_disclaimer(request):
     return render(request, 'legal/disclaimer.html', {})
 
 
-def firebase_service_worker(request):
-    from .models import SiteSettings
-    from django.template.loader import render_to_string
-    from django.http import HttpResponse
-    site = SiteSettings.get()
-    content = render_to_string('firebase-messaging-sw.js', {
-        'firebase_api_key': site.firebase_api_key,
-        'firebase_project_id': site.firebase_project_id,
-        'firebase_messaging_sender_id': site.firebase_messaging_sender_id,
-        'firebase_app_id': site.firebase_app_id,
-    })
-    return HttpResponse(content, content_type='application/javascript')
-
-
-@csrf_exempt
-@require_POST
-def register_fcm_token(request):
-    from .models import FCMToken
-    try:
-        data = json.loads(request.body)
-        token = (data.get('token') or '').strip()
-        if not token:
-            return JsonResponse({'error': 'token required'}, status=400)
-        FCMToken.objects.get_or_create(token=token)
-        return JsonResponse({'status': 'ok'})
-    except Exception:
-        return JsonResponse({'error': 'invalid request'}, status=400)

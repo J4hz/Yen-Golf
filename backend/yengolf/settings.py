@@ -187,8 +187,7 @@ UNFOLD = {
                 "title": "Notifications",
                 "separator": True,
                 "items": [
-                    {"title": "Email Templates", "icon": "email",         "link": "/admin/core/emailtemplate/"},
-                    {"title": "FCM Tokens",      "icon": "notifications", "link": "/admin/core/fcmtoken/"},
+                    {"title": "Email Templates", "icon": "email", "link": "/admin/core/emailtemplate/"},
                 ],
             },
             {
@@ -202,9 +201,6 @@ UNFOLD = {
         ],
     },
 }
-
-# Firebase Cloud Messaging
-FIREBASE_CREDENTIALS_PATH = config('FIREBASE_CREDENTIALS_PATH', default='')
 
 # REST Framework
 REST_FRAMEWORK = {
@@ -287,10 +283,6 @@ EMAIL_USE_TLS = True
 EMAIL_HOST_USER = config('EMAIL_HOST_USER', default='')
 EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD', default='')
 DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default='YEN Golf <golf@yenafrica.net>')
-
-# Paystack configuration (legacy — kept for reference)
-PAYSTACK_SECRET_KEY = config('PAYSTACK_SECRET_KEY', default='')
-PAYSTACK_PUBLIC_KEY = config('PAYSTACK_PUBLIC_KEY', default='')
 
 # M-Pesa Daraja configuration
 MPESA_ENV = config('MPESA_ENV', default='sandbox')

@@ -20,6 +20,4 @@ urlpatterns = [
     path('legal/terms/', views.legal_terms, name='legal-terms'),
     path('legal/privacy/', views.legal_privacy, name='legal-privacy'),
     path('legal/disclaimer/', views.legal_disclaimer, name='legal-disclaimer'),
-    path('api/fcm/register/', views.register_fcm_token, name='fcm-register'),
-    path('firebase-messaging-sw.js', views.firebase_service_worker, name='firebase-sw'),
 ]

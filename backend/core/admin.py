@@ -1,7 +1,7 @@
 from django.contrib import admin
 from unfold.admin import ModelAdmin
 from .models import (
-    HeroSlide, QuickLink, FAQ, GolfTour, FCMToken, EmailTemplate,
+    HeroSlide, QuickLink, FAQ, GolfTour, EmailTemplate,
     Testimonial, Partner, Newsletter, MediaArticle,
     PastCohort, ContactMessage, SiteSettings,
 )
@@ -169,11 +169,6 @@ class SiteSettingsAdmin(ModelAdmin):
             'fields': ('meta_description', 'meta_keywords'),
             'classes': ('collapse',),
         }),
-        ('Push Notifications — Firebase Web Config', {
-            'description': 'Enter your Firebase project web config to enable browser push notifications.',
-            'fields': ('firebase_api_key', 'firebase_project_id', 'firebase_messaging_sender_id', 'firebase_app_id', 'firebase_vapid_key'),
-            'classes': ('collapse',),
-        }),
     )
 
     def has_add_permission(self, request):
@@ -206,21 +201,6 @@ class GolfTourAdmin(ModelAdmin):
         ('Settings', {'fields': ('order', 'is_active')}),
     )
 
-
-@admin.register(FCMToken)
-class FCMTokenAdmin(ModelAdmin):
-    list_display = ['label', 'is_active', 'created_at']
-    list_editable = ['is_active']
-    list_filter = ['is_active']
-    readonly_fields = ['token', 'created_at']
-    fieldsets = (
-        ('Token', {'fields': ('token', 'label')}),
-        ('Settings', {'fields': ('is_active',)}),
-        ('Timestamps', {'fields': ('created_at',), 'classes': ('collapse',)}),
-    )
-
-    def has_add_permission(self, request):
-        return False
 
 
 @admin.register(EmailTemplate)

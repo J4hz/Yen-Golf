@@ -153,20 +153,6 @@ class GolfTour(models.Model):
         return self.title
 
 
-class FCMToken(models.Model):
-    token = models.TextField(unique=True)
-    label = models.CharField(max_length=100, blank=True, help_text="e.g. 'Admin iPhone', 'Office Chrome'")
-    is_active = models.BooleanField(default=True)
-    created_at = models.DateTimeField(auto_now_add=True)
-
-    class Meta:
-        ordering = ['-created_at']
-        verbose_name = "FCM Device Token"
-        verbose_name_plural = "FCM Device Tokens"
-
-    def __str__(self):
-        return f"{self.label or 'Device'} ({self.token[:20]}…)"
-
 
 class QuickLink(models.Model):
     title = models.CharField(max_length=100)
@@ -286,13 +272,6 @@ class SiteSettings(models.Model):
         blank=True,
         help_text="Email address to receive admin notifications (new signups, orders). Leave blank to disable."
     )
-
-    # Firebase Web Push (client-side config)
-    firebase_api_key = models.CharField(max_length=200, blank=True, help_text="Firebase Web API Key")
-    firebase_project_id = models.CharField(max_length=200, blank=True, help_text="Firebase Project ID")
-    firebase_messaging_sender_id = models.CharField(max_length=100, blank=True, help_text="Firebase Messaging Sender ID")
-    firebase_app_id = models.CharField(max_length=200, blank=True, help_text="Firebase App ID")
-    firebase_vapid_key = models.TextField(blank=True, help_text="Firebase VAPID Key (for web push)")
 
     class Meta:
         verbose_name = "Site Settings"

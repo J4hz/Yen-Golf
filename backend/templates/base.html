@@ -275,46 +275,5 @@
 <script src="{% static 'js/main.js' %}?v=2"></script>
 {% block extra_scripts %}{% endblock %}
 
-{% if site.firebase_api_key and site.firebase_vapid_key %}
-<script type="module">
-  import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
-  import { getMessaging, getToken, onMessage } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging.js';
-
-  const app = initializeApp({
-    apiKey: "{{ site.firebase_api_key }}",
-    projectId: "{{ site.firebase_project_id }}",
-    messagingSenderId: "{{ site.firebase_messaging_sender_id }}",
-    appId: "{{ site.firebase_app_id }}"
-  });
-  const messaging = getMessaging(app);
-
-  async function initPush() {
-    try {
-      const reg = await navigator.serviceWorker.register('/firebase-messaging-sw.js');
-      const token = await getToken(messaging, {
-        vapidKey: "{{ site.firebase_vapid_key }}",
-        serviceWorkerRegistration: reg
-      });
-      if (token) {
-        await fetch('/api/fcm/register/', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ token })
-        });
-      }
-    } catch (e) {
-      // Push notifications not available or denied
-    }
-  }
-
-  if ('serviceWorker' in navigator && 'Notification' in window) {
-    if (Notification.permission === 'granted') {
-      initPush();
-    } else if (Notification.permission !== 'denied') {
-      Notification.requestPermission().then(p => { if (p === 'granted') initPush(); });
-    }
-  }
-</script>
-{% endif %}
 </body>
 </html>
