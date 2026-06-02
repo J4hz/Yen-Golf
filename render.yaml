@@ -30,9 +30,9 @@ services:
       - key: MPESA_ENV
         value: sandbox
       - key: MPESA_CONSUMER_KEY
-        sync: false
+        value: ClPWyGCWkAzQGxmhBZzXJEhjhDjAMGRIBcWOtWpNBdQaIO7b
       - key: MPESA_CONSUMER_SECRET
-        sync: false
+        value: ovbzA6iaBAlrhtRCe01KAhiqGmDbqXTVpABXZFfEqLMZ7Q7MjuA4l3hnf6J9Uoui
       - key: MPESA_SHORTCODE
         value: "174379"
       - key: MPESA_PASSKEY
