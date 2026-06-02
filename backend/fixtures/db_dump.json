@@ -1,0 +1,1485 @@
+﻿[
+{
+  "model": "auth.user",
+  "pk": 1,
+  "fields": {
+    "password": "pbkdf2_sha256$1200000$txSFUgCPksE4pf1YnscLve$lat0uxrxiEb6fSwmNdF/Q5lkzVSnWEoag6mAMZoFbGk=",
+    "last_login": "2026-05-15T20:34:42.104Z",
+    "is_superuser": true,
+    "username": "YEN",
+    "first_name": "",
+    "last_name": "",
+    "email": "mwangingangaa@gmail.com",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-04-28T15:13:59.971Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "auth.user",
+  "pk": 2,
+  "fields": {
+    "password": "pbkdf2_sha256$1000000$Yg0r24WaOIVYugcbb0qkqp$cUr2+bqpt+gkBmZhx35t7qfKniJ+HuuegcuWMpga0dU=",
+    "last_login": "2026-05-02T16:55:56.020Z",
+    "is_superuser": true,
+    "username": "admin",
+    "first_name": "",
+    "last_name": "",
+    "email": "admin@yengolf.local",
+    "is_staff": true,
+    "is_active": true,
+    "date_joined": "2026-05-02T12:40:21.690Z",
+    "groups": [],
+    "user_permissions": []
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "2r38jwyym2qeze6ys0vhge8kc4kht7gu",
+  "fields": {
+    "session_data": ".eJxVjEEOwiAQRe_C2pAWhCku3fcMZIYZpGpoUtqV8e7apAvd_vfef6mI21ri1mSJE6uLMur0uxGmh9Qd8B3rbdZprusykd4VfdCmx5nleT3cv4OCrXzrLoNlnwwl4zgkyAOQCdkCeqEM4K0ntIETOTn3rkeRzpJAGIgco6j3B_8FOQA:1wJAIY:etgqTav6iV2pGw1b4ibMRzVht5yBHA6l1hWgJvnihdM",
+    "expire_date": "2026-05-16T13:22:22.063Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "62ks321xl4pof2tztp4qx5s0879tjn6q",
+  "fields": {
+    "session_data": ".eJxVjM0OgyAQhN9lz4YICIjH3vsMZBeWattg4s-hMb57NfHiaZL5vpkNflxCxGmBboMGOlmBVEfsFQRclz6sM09hSNCBgltHGD9cTpDeWF6jiGNZpoHEqYiLzuI5Jv4-Lvd20OPcH-s6O51sVBSVST663DpSPmuHlik7Z7Ul1D5FMtxII5G51sTOt0QmIcP-By0CQBg:1wJDdE:-0BJaELWOirkX-VddjuYHH7XYGoVg0jGXulw-sHa9kM",
+    "expire_date": "2026-05-16T16:55:56.042Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "lmrs130myp1itgvm14vuatmg9y3kfiy1",
+  "fields": {
+    "session_data": "eyJ5ZW5fY2FydCI6e319:1wU4Ac:wIr-LqOqywNT08_Dt2KJSXIpZNEl9flVDUA5f3S5_uE",
+    "expire_date": "2026-06-15T15:03:15.199Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "oulkdzs574sa0banlg4rbn9wy4ku8436",
+  "fields": {
+    "session_data": ".eJxVjLsOwjAMAP_FM4qcR9ukIzvfULmxTQoolfqYEP-OKnWA9e50bxho38qwr7IME0MPFi6_bKT8lHoIflC9zybPdVum0RyJOe1qbjPL63q2f4NCa4EeJOfOociYgmWXo3dqfWiUXVDEaLvIoto2MWpL6JKPhD4hozY2kCT4fAHnzjel:1wNpei:sH7JKGZirNW6pB0pnCZbODGgGn99iyz2yIM3l1Z0nnU",
+    "expire_date": "2026-05-29T10:20:32.797Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "r0j04izy4g15gd8qrg186njmb4aoqqo1",
+  "fields": {
+    "session_data": ".eJxVjMsKgzAQAP9lzxI2DzXx2Hu_IazJbrUtEXwcivjvRfDQXmeG2SHStg5xW3iOY4YONFS_rKf04nKK_KTymFSayjqPvToTddlF3afM79vV_g0GWgbogFNqDTL3welskrdGtHW1ZOME0evWZxZpau-lITTBekIbMKPU2hEHqODDJSaaV-j24_gCFFE8nA:1wNzH4:mKgz0NchlaTrXLXIxx22R7ntf0ZmdHVQBDycY5MsG8w",
+    "expire_date": "2026-05-29T20:36:46.403Z"
+  }
+},
+{
+  "model": "sessions.session",
+  "pk": "tp47nnjb3jppuqw63ee0y46aq3ku7837",
+  "fields": {
+    "session_data": ".eJxVjDsOgzAQBe_iOrLAjr2YMn3OYO2u14EkMhKfIkLcPSBRJO2bebOqiMvcxWWSMfZJtcqoy-9GyC8pB0hPLI9B81DmsSd9KPqkk74PSd630_0LdDh1-7vKYJNnQ2xcCgy5ATIhW0AvlAG89YQ2JCYn19rVKFJZEggNkUsoe_QjJTKOs2rXbfsCPoI99w:1wJBKl:KXYxAc0dVyXNDJukeWuNOCv8ylzcskjkaCYRwiBuuXc",
+    "expire_date": "2026-05-16T14:28:43.656Z"
+  }
+},
+{
+  "model": "cohorts.cohortpackage",
+  "pk": 1,
+  "fields": {
+    "name": "Windsor Golf Hotel Package",
+    "package_type": "windsor",
+    "location": "Windsor Golf Hotel & Country Club, Nairobi",
+    "price_kes": 1,
+    "current_cohort_number": 108,
+    "start_date": "2025-06-07",
+    "end_date": "2025-07-27",
+    "days_available": "Friday,Saturday, Sunday",
+    "slots_per_day": 20,
+    "description": "Our flagship weekend cohort at the prestigious Windsor Golf Hotel & Country Club. Eight weeks of professional coaching covering grip, stance, swing mechanics, course management, and etiquette. Includes range balls and green fees.",
+    "image": "",
+    "is_active": true,
+    "created_at": "2026-04-29T13:04:57.116Z",
+    "updated_at": "2026-05-15T10:22:41.159Z"
+  }
+},
+{
+  "model": "cohorts.cohortpackage",
+  "pk": 2,
+  "fields": {
+    "name": "Golf Park Kenya Package",
+    "package_type": "golf_park",
+    "location": "Golf Park Kenya, Nairobi",
+    "price_kes": 1,
+    "current_cohort_number": 108,
+    "start_date": "2025-06-07",
+    "end_date": "2025-07-27",
+    "days_available": "Friday,Saturday, Sunday",
+    "slots_per_day": 20,
+    "description": "An excellent entry-level cohort at Golf Park Kenya in the heart of Nairobi. Eight weekends of structured coaching with experienced YEN instructors. Ideal for beginners and those looking to refine their fundamentals.",
+    "image": "",
+    "is_active": true,
+    "created_at": "2026-04-29T13:04:57.125Z",
+    "updated_at": "2026-05-15T10:21:53.212Z"
+  }
+},
+{
+  "model": "cohorts.cohortpackage",
+  "pk": 3,
+  "fields": {
+    "name": "Corporate Package",
+    "package_type": "corporate",
+    "location": "Windsor Golf Hotel & Country Club, Nairobi",
+    "price_kes": 1,
+    "current_cohort_number": 108,
+    "start_date": "2025-06-07",
+    "end_date": "2025-07-27",
+    "days_available": "Friday,Saturday,Sunday",
+    "slots_per_day": 8,
+    "description": "Tailored for companies and teams. The corporate package includes a dedicated session at Windsor Golf Hotel for up to 8 participants, branded materials, a post-round networking lunch, and a certificate of completion. Perfect for team-building and client entertainment.",
+    "image": "",
+    "is_active": true,
+    "created_at": "2026-04-29T13:04:57.134Z",
+    "updated_at": "2026-05-15T10:22:01.546Z"
+  }
+},
+{
+  "model": "cohorts.cohortregistration",
+  "pk": "0167959c-3a5b-4f44-84c4-28457ea47775",
+  "fields": {
+    "package": 3,
+    "full_name": "Mwangi J",
+    "email": "mwangingangaa@gmail.com",
+    "phone_number": "+254757770889",
+    "company": "",
+    "profession": "",
+    "referral_source": "",
+    "preferred_day": "Saturday",
+    "payment_status": "failed",
+    "paystack_reference": "YENGOLF-COHORT-202605152032444247",
+    "amount_paid": 0,
+    "additional_notes": "",
+    "created_at": "2026-05-15T20:32:44.399Z",
+    "updated_at": "2026-05-15T20:32:44.399Z"
+  }
+},
+{
+  "model": "cohorts.cohortregistration",
+  "pk": "ced8018e-d252-4813-8007-833545476f90",
+  "fields": {
+    "package": 1,
+    "full_name": "Mwangi J",
+    "email": "mwangingangaa@gmail.com",
+    "phone_number": "+254757770889",
+    "company": "",
+    "profession": "",
+    "referral_source": "",
+    "preferred_day": "Saturday",
+    "payment_status": "completed",
+    "paystack_reference": "YENGOLF-COHORT-202605151023295957",
+    "amount_paid": 0,
+    "additional_notes": "",
+    "created_at": "2026-05-15T10:23:28.485Z",
+    "updated_at": "2026-05-15T10:25:35.591Z"
+  }
+},
+{
+  "model": "cohorts.cohortregistration",
+  "pk": "e0e3fed8-b295-4c37-bcac-ad0fb5358c34",
+  "fields": {
+    "package": 3,
+    "full_name": "Mwangi J",
+    "email": "mwangingangaa@gmail.com",
+    "phone_number": "+254757770889",
+    "company": "",
+    "profession": "",
+    "referral_source": "",
+    "preferred_day": "Sunday",
+    "payment_status": "completed",
+    "paystack_reference": "YENGOLF-COHORT-202605151030139536",
+    "amount_paid": 0,
+    "additional_notes": "",
+    "created_at": "2026-05-15T10:30:13.934Z",
+    "updated_at": "2026-05-15T10:30:13.934Z"
+  }
+},
+{
+  "model": "tournaments.tournament",
+  "pk": 1,
+  "fields": {
+    "name": "YEN Golf Charity Classic 2025",
+    "description": "Our annual charity golf tournament raising funds for youth golf development in Kenya. Open to all skill levels. Stableford format with prizes across multiple categories. Includes post-round gala dinner at Windsor Golf Hotel.",
+    "date": "2025-08-16",
+    "location": "Windsor Golf Hotel & Country Club, Nairobi",
+    "entry_fee": 15000,
+    "max_participants": 80,
+    "current_participants": 0,
+    "image": "tournaments/tournament-biblesociety.jpg",
+    "format": "Stableford",
+    "handicap_required": false,
+    "registration_deadline": "2025-08-09",
+    "is_registration_open": true,
+    "contact_person": "YEN Golf Team",
+    "contact_phone": "+254 740 205 991",
+    "contact_email": "golf@yenafrica.net",
+    "is_active": true,
+    "tee_start_time": "07:00:00",
+    "tee_end_time": "11:00:00",
+    "tee_interval_minutes": 8,
+    "created_at": "2026-04-29T13:06:20.681Z",
+    "updated_at": "2026-05-02T15:17:07.244Z"
+  }
+},
+{
+  "model": "tournaments.tournament",
+  "pk": 2,
+  "fields": {
+    "name": "Corporate Golf Day � Q3 2025",
+    "description": "A scramble format corporate golf day for teams of four. Perfect for client entertainment and team building. Includes breakfast, range warm-up, and networking lunch. Sponsored by WIN Group.",
+    "date": "2025-09-27",
+    "location": "Golf Park Kenya, Nairobi",
+    "entry_fee": 20000,
+    "max_participants": 48,
+    "current_participants": 0,
+    "image": "tournaments/tournament-handicup.jpg",
+    "format": "Scramble (4-Ball)",
+    "handicap_required": false,
+    "registration_deadline": "2025-09-20",
+    "is_registration_open": true,
+    "contact_person": "YEN Golf Team",
+    "contact_phone": "+254 740 205 991",
+    "contact_email": "golf@yenafrica.net",
+    "is_active": true,
+    "tee_start_time": "07:30:00",
+    "tee_end_time": "09:30:00",
+    "tee_interval_minutes": 10,
+    "created_at": "2026-04-29T13:06:20.689Z",
+    "updated_at": "2026-05-02T15:17:10.206Z"
+  }
+},
+{
+  "model": "tournaments.tournament",
+  "pk": 3,
+  "fields": {
+    "name": "YEN Golf Charity Classic 2026",
+    "description": "Our annual charity golf tournament raising funds for youth golf development in Kenya. Open to all skill levels. Stableford format with prizes across multiple categories. Includes post-round gala dinner at Windsor Golf Hotel.",
+    "date": "2026-06-20",
+    "location": "Windsor Golf Hotel & Country Club, Nairobi",
+    "entry_fee": 15000,
+    "max_participants": 80,
+    "current_participants": 3,
+    "image": "tournaments/tournament-training.jpg",
+    "format": "Stableford",
+    "handicap_required": false,
+    "registration_deadline": "2026-06-13",
+    "is_registration_open": true,
+    "contact_person": "YEN Golf Team",
+    "contact_phone": "+254 740 205 991",
+    "contact_email": "golf@yenafrica.net",
+    "is_active": true,
+    "tee_start_time": "07:00:00",
+    "tee_end_time": "11:00:00",
+    "tee_interval_minutes": 8,
+    "created_at": "2026-05-02T12:40:53.534Z",
+    "updated_at": "2026-05-02T15:17:14.926Z"
+  }
+},
+{
+  "model": "tournaments.tournament",
+  "pk": 4,
+  "fields": {
+    "name": "Corporate Golf Day � Q3 2026",
+    "description": "A scramble format corporate golf day for teams of four. Perfect for client entertainment and team building. Includes breakfast, range warm-up, and networking lunch. Sponsored by WIN Group.",
+    "date": "2026-09-26",
+    "location": "Golf Park Kenya, Nairobi",
+    "entry_fee": 20000,
+    "max_participants": 48,
+    "current_participants": 0,
+    "image": "tournaments/tournament-wingroup.jpg",
+    "format": "Scramble (4-Ball)",
+    "handicap_required": false,
+    "registration_deadline": "2026-09-19",
+    "is_registration_open": true,
+    "contact_person": "YEN Golf Team",
+    "contact_phone": "+254 740 205 991",
+    "contact_email": "golf@yenafrica.net",
+    "is_active": true,
+    "tee_start_time": "07:30:00",
+    "tee_end_time": "09:30:00",
+    "tee_interval_minutes": 10,
+    "created_at": "2026-05-02T12:40:53.542Z",
+    "updated_at": "2026-05-02T15:17:27.363Z"
+  }
+},
+{
+  "model": "tournaments.tournamentregistration",
+  "pk": "2d238169-7c5d-448a-8c38-46280814e7bf",
+  "fields": {
+    "tournament": 3,
+    "full_name": "Mwangi J",
+    "email": "mwangingangaa@gmail.com",
+    "phone_number": "+254757770889",
+    "company": "",
+    "handicap": "",
+    "category": "individual",
+    "desired_tee_time": "07:48:00",
+    "group_type": "individual",
+    "partner_1_name": "",
+    "partner_1_handicap": "",
+    "partner_2_name": "",
+    "partner_2_handicap": "",
+    "partner_3_name": "",
+    "partner_3_handicap": "",
+    "dietary_requirements": "",
+    "additional_notes": "",
+    "payment_status": "pending",
+    "paystack_reference": null,
+    "amount_paid": 0,
+    "created_at": "2026-05-02T12:55:42.229Z",
+    "updated_at": "2026-05-02T12:55:42.229Z"
+  }
+},
+{
+  "model": "tournaments.tournamentregistration",
+  "pk": "3dfcb9c9-e56c-4f36-a5b1-14d2f91855b0",
+  "fields": {
+    "tournament": 3,
+    "full_name": "Mwangi J",
+    "email": "mwangingangaa@gmail.com",
+    "phone_number": "+254757770889",
+    "company": "",
+    "handicap": "",
+    "category": "individual",
+    "desired_tee_time": "08:28:00",
+    "group_type": "fourball",
+    "partner_1_name": "",
+    "partner_1_handicap": "",
+    "partner_2_name": "",
+    "partner_2_handicap": "",
+    "partner_3_name": "",
+    "partner_3_handicap": "",
+    "dietary_requirements": "",
+    "additional_notes": "",
+    "payment_status": "pending",
+    "paystack_reference": null,
+    "amount_paid": 0,
+    "created_at": "2026-05-02T16:55:00.407Z",
+    "updated_at": "2026-05-02T16:55:00.407Z"
+  }
+},
+{
+  "model": "tournaments.tournamentregistration",
+  "pk": "4ac85f48-a8ea-4fde-bc61-01d7fe747138",
+  "fields": {
+    "tournament": 3,
+    "full_name": "Mwangi J",
+    "email": "mwangingangaa@gmail.com",
+    "phone_number": "+254757770889",
+    "company": "",
+    "handicap": "",
+    "category": "individual",
+    "desired_tee_time": "07:00:00",
+    "group_type": "individual",
+    "partner_1_name": "",
+    "partner_1_handicap": "",
+    "partner_2_name": "",
+    "partner_2_handicap": "",
+    "partner_3_name": "",
+    "partner_3_handicap": "",
+    "dietary_requirements": "",
+    "additional_notes": "",
+    "payment_status": "failed",
+    "paystack_reference": "YENGOLF-TOURNAMENT-202605151031097606",
+    "amount_paid": 0,
+    "created_at": "2026-05-15T10:31:09.724Z",
+    "updated_at": "2026-05-15T10:31:09.724Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": "206e62cf-538d-441a-91b5-88cafea7d9ce",
+  "fields": {
+    "payment_type": "cohort",
+    "cohort_registration": null,
+    "tournament_registration": null,
+    "order": null,
+    "amount_kes": 1,
+    "phone_number": "254708374149",
+    "paystack_reference": "TEST-STK-001",
+    "mpesa_checkout_request_id": "ws_CO_15052026122726067708374149",
+    "status": "completed",
+    "raw_response": {},
+    "created_at": "2026-05-15T09:34:14.454Z",
+    "updated_at": "2026-05-15T09:34:27.136Z",
+    "completed_at": "2026-05-15T09:34:27.136Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": "2100e5fc-58ae-4dba-82d8-d5ee895feeee",
+  "fields": {
+    "payment_type": "cohort",
+    "cohort_registration": "0167959c-3a5b-4f44-84c4-28457ea47775",
+    "tournament_registration": null,
+    "order": null,
+    "amount_kes": 1,
+    "phone_number": "+254757770889",
+    "paystack_reference": "YENGOLF-COHORT-202605152032444247",
+    "mpesa_checkout_request_id": "ws_CO_15052026233244243757770889",
+    "status": "failed",
+    "raw_response": {
+      "MerchantRequestID": "0ba6-4970-9279-9643b660dfe32854",
+      "CheckoutRequestID": "ws_CO_15052026233244243757770889",
+      "ResultCode": 1037,
+      "ResultDesc": "No response from user."
+    },
+    "created_at": "2026-05-15T20:32:47.345Z",
+    "updated_at": "2026-05-15T20:33:13.626Z",
+    "completed_at": null
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": "23f4155c-72fb-4b14-aa5f-4ce525c94a07",
+  "fields": {
+    "payment_type": "cohort",
+    "cohort_registration": null,
+    "tournament_registration": null,
+    "order": null,
+    "amount_kes": 1,
+    "phone_number": "254708374149",
+    "paystack_reference": "TEST-STK-FAIL",
+    "mpesa_checkout_request_id": "ws_CO_FAIL_TEST",
+    "status": "failed",
+    "raw_response": {
+      "MerchantRequestID": "fail-test",
+      "CheckoutRequestID": "ws_CO_FAIL_TEST",
+      "ResultCode": 1032,
+      "ResultDesc": "Request cancelled by user."
+    },
+    "created_at": "2026-05-15T09:47:38.624Z",
+    "updated_at": "2026-05-15T09:47:41.639Z",
+    "completed_at": null
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": "4771f130-0db2-4f19-8ca1-708ee3c3f35a",
+  "fields": {
+    "payment_type": "cohort",
+    "cohort_registration": "ced8018e-d252-4813-8007-833545476f90",
+    "tournament_registration": null,
+    "order": null,
+    "amount_kes": 1,
+    "phone_number": "+254757770889",
+    "paystack_reference": "YENGOLF-COHORT-202605151023295957",
+    "mpesa_checkout_request_id": "ws_CO_15052026132328759757770889",
+    "status": "completed",
+    "raw_response": {
+      "MerchantRequestID": "ef87-4352-acae-930cd1222b2828063",
+      "CheckoutRequestID": "ws_CO_15052026132328759757770889",
+      "ResultCode": 0,
+      "ResultDesc": "The service request is processed successfully.",
+      "CallbackMetadata": {
+        "Item": [
+          {
+            "Name": "Amount",
+            "Value": 1
+          },
+          {
+            "Name": "MpesaReceiptNumber",
+            "Value": "UEFA749T4Z"
+          },
+          {
+            "Name": "Balance"
+          },
+          {
+            "Name": "TransactionDate",
+            "Value": 20260515132335
+          },
+          {
+            "Name": "PhoneNumber",
+            "Value": 254757770889
+          }
+        ]
+      }
+    },
+    "created_at": "2026-05-15T10:23:31.500Z",
+    "updated_at": "2026-05-15T10:23:39.212Z",
+    "completed_at": "2026-05-15T10:23:39.212Z"
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": "56ca5187-6f54-41fa-b3b3-7ab8f50930c8",
+  "fields": {
+    "payment_type": "shop",
+    "cohort_registration": null,
+    "tournament_registration": null,
+    "order": "b530bf17-d095-4080-ade9-3af6bb49d5c4",
+    "amount_kes": 3800,
+    "phone_number": "+254757770889",
+    "paystack_reference": "YENGOLF-SHOP-202605151031547321",
+    "mpesa_checkout_request_id": "ws_CO_15052026133154977757770889",
+    "status": "failed",
+    "raw_response": {
+      "MerchantRequestID": "6649-41a1-b30b-860b506bccf27744",
+      "CheckoutRequestID": "ws_CO_15052026133154977757770889",
+      "ResultCode": 1032,
+      "ResultDesc": "Request Cancelled by user."
+    },
+    "created_at": "2026-05-15T10:31:57.723Z",
+    "updated_at": "2026-05-15T10:32:04.335Z",
+    "completed_at": null
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": "b274bead-fae8-4e43-9b0d-256da157e76c",
+  "fields": {
+    "payment_type": "tournament",
+    "cohort_registration": null,
+    "tournament_registration": "4ac85f48-a8ea-4fde-bc61-01d7fe747138",
+    "order": null,
+    "amount_kes": 15000,
+    "phone_number": "+254757770889",
+    "paystack_reference": "YENGOLF-TOURNAMENT-202605151031097606",
+    "mpesa_checkout_request_id": "ws_CO_15052026133110101757770889",
+    "status": "failed",
+    "raw_response": {
+      "MerchantRequestID": "f4d7-4ac3-9a2a-e3e59bbbc4c37905",
+      "CheckoutRequestID": "ws_CO_15052026133110101757770889",
+      "ResultCode": 1032,
+      "ResultDesc": "Request Cancelled by user."
+    },
+    "created_at": "2026-05-15T10:31:12.858Z",
+    "updated_at": "2026-05-15T10:31:18.208Z",
+    "completed_at": null
+  }
+},
+{
+  "model": "payments.payment",
+  "pk": "d9782d33-afe2-4dc1-ab0a-e1db42ca398d",
+  "fields": {
+    "payment_type": "cohort",
+    "cohort_registration": "e0e3fed8-b295-4c37-bcac-ad0fb5358c34",
+    "tournament_registration": null,
+    "order": null,
+    "amount_kes": 1,
+    "phone_number": "+254757770889",
+    "paystack_reference": "YENGOLF-COHORT-202605151030139536",
+    "mpesa_checkout_request_id": "ws_CO_15052026133013864757770889",
+    "status": "completed",
+    "raw_response": {
+      "MerchantRequestID": "6649-41a1-b30b-860b506bccf27699",
+      "CheckoutRequestID": "ws_CO_15052026133013864757770889",
+      "ResultCode": 0,
+      "ResultDesc": "The service request is processed successfully.",
+      "CallbackMetadata": {
+        "Item": [
+          {
+            "Name": "Amount",
+            "Value": 1
+          },
+          {
+            "Name": "MpesaReceiptNumber",
+            "Value": "UEFA749PHA"
+          },
+          {
+            "Name": "Balance"
+          },
+          {
+            "Name": "TransactionDate",
+            "Value": 20260515133021
+          },
+          {
+            "Name": "PhoneNumber",
+            "Value": 254757770889
+          }
+        ]
+      }
+    },
+    "created_at": "2026-05-15T10:30:16.628Z",
+    "updated_at": "2026-05-15T10:30:24.863Z",
+    "completed_at": "2026-05-15T10:30:24.862Z"
+  }
+},
+{
+  "model": "shop.productcategory",
+  "pk": 1,
+  "fields": {
+    "name": "Golf Clubs",
+    "slug": "golf-clubs",
+    "description": "",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "shop.productcategory",
+  "pk": 2,
+  "fields": {
+    "name": "Golf Bags",
+    "slug": "golf-bags",
+    "description": "",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "shop.productcategory",
+  "pk": 3,
+  "fields": {
+    "name": "Accessories",
+    "slug": "accessories",
+    "description": "",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "shop.productcategory",
+  "pk": 4,
+  "fields": {
+    "name": "Apparel",
+    "slug": "apparel",
+    "description": "",
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 1,
+  "fields": {
+    "category": 1,
+    "name": "YEN Starter Golf Set (Full 12-Club)",
+    "slug": "yen-starter-golf-set",
+    "short_description": "Complete beginner set � driver, irons, putter, and bag included.",
+    "description": "The official YEN Golf starter set used in our cohort training programs. Includes a 460cc driver, 3-wood, 5-wood, 4�9 irons, pitching wedge, sand wedge, and a mallet putter � all in a lightweight stand bag.\n\nIdeal for: Cohort participants and beginners starting their golf journey.\n\nShaft: Steel (regular flex available on request)\nGrip: Standard rubber grips\nBag: Included � lightweight stand bag with 3 pockets",
+    "price": 45000,
+    "compare_at_price": 55000,
+    "stock": 8,
+    "sku": "",
+    "is_active": true,
+    "is_featured": true,
+    "created_at": "2026-05-02T14:25:23.903Z",
+    "updated_at": "2026-05-02T14:25:23.903Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 2,
+  "fields": {
+    "category": 1,
+    "name": "Wilson Ultra XD Driver",
+    "slug": "wilson-ultra-xd-driver",
+    "short_description": "460cc titanium driver for maximum distance off the tee.",
+    "description": "The Wilson Ultra XD Driver features a 460cc titanium head and a lightweight graphite shaft for explosive distance. The oversized face increases the sweet spot, forgiving off-centre hits.\n\nLoft: 10.5�\nShaft: Graphite, Regular Flex\nHandedness: Right-handed",
+    "price": 12500,
+    "compare_at_price": null,
+    "stock": 5,
+    "sku": "",
+    "is_active": true,
+    "is_featured": true,
+    "created_at": "2026-05-02T14:25:23.912Z",
+    "updated_at": "2026-05-02T14:25:23.912Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 3,
+  "fields": {
+    "category": 1,
+    "name": "Callaway Strata Iron Set (5-SW)",
+    "slug": "callaway-strata-iron-set",
+    "short_description": "Wide-sole irons with deep undercut cavity � ideal for high handicappers.",
+    "description": "The Callaway Strata iron set (5-iron through Sand Wedge) delivers maximum forgiveness through a wide sole and deep undercut cavity. Consistent distance and easy launch for beginners and improvers.\n\nIncluded: 5, 6, 7, 8, 9 irons + Pitching Wedge + Sand Wedge\nShaft: Steel, Regular\nGrip: Standard",
+    "price": 18000,
+    "compare_at_price": 22000,
+    "stock": 4,
+    "sku": "",
+    "is_active": true,
+    "is_featured": false,
+    "created_at": "2026-05-02T14:25:23.919Z",
+    "updated_at": "2026-05-02T14:25:23.919Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 4,
+  "fields": {
+    "category": 1,
+    "name": "Odyssey White Hot Putter",
+    "slug": "odyssey-white-hot-putter",
+    "short_description": "Tour-proven blade putter with White Hot insert for soft, consistent feel.",
+    "description": "One of the most trusted putters on tour. The Odyssey White Hot 2-Ball blade features the legendary White Hot insert that provides an incredibly soft feel and consistent roll.\n\nLength: 34 inches\nHead: Blade\nInsert: White Hot urethane",
+    "price": 8500,
+    "compare_at_price": null,
+    "stock": 6,
+    "sku": "",
+    "is_active": true,
+    "is_featured": false,
+    "created_at": "2026-05-02T14:25:23.927Z",
+    "updated_at": "2026-05-02T14:25:23.927Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 5,
+  "fields": {
+    "category": 2,
+    "name": "YEN Golf Stand Bag",
+    "slug": "yen-golf-stand-bag",
+    "short_description": "Lightweight 14-divider stand bag with dual straps � branded YEN Golf.",
+    "description": "The official YEN Golf branded stand bag. 14 full-length dividers keep clubs organised and protected. Dual shoulder straps distribute weight evenly. Includes 5 pockets, umbrella holder, and glove attachment.\n\nWeight: 2.3 kg\nColour: Black/Red\nPockets: 5 (including insulated cooler pocket)",
+    "price": 9500,
+    "compare_at_price": 12000,
+    "stock": 12,
+    "sku": "",
+    "is_active": true,
+    "is_featured": true,
+    "created_at": "2026-05-02T14:25:23.935Z",
+    "updated_at": "2026-05-02T14:25:23.935Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 6,
+  "fields": {
+    "category": 2,
+    "name": "Titleist Cart Bag",
+    "slug": "titleist-cart-bag",
+    "short_description": "Premium 14-way cart bag with 10 pockets and cart strap channel.",
+    "description": "The Titleist Players 4 Cart Bag is designed for maximum storage and organisation. 14 full-length dividers, cart strap channel, 10 pockets including a waterproof valuables pocket.\n\nWeight: 2.8 kg\nColour: Navy/White\nPockets: 10",
+    "price": 18500,
+    "compare_at_price": null,
+    "stock": 3,
+    "sku": "",
+    "is_active": true,
+    "is_featured": false,
+    "created_at": "2026-05-02T14:25:23.944Z",
+    "updated_at": "2026-05-02T14:25:23.944Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 7,
+  "fields": {
+    "category": 3,
+    "name": "Titleist Pro V1 Golf Balls (Dozen)",
+    "slug": "titleist-pro-v1-dozen",
+    "short_description": "The world's #1 tour ball. Exceptional distance, drop-and-stop control.",
+    "description": "The Titleist Pro V1 is the most played ball on professional tours worldwide. 3-piece urethane construction delivers exceptional distance off the tee with soft feel and precise spin control around the greens.\n\nPack: 1 dozen (12 balls)\nConstruction: 3-piece\nCover: Urethane",
+    "price": 3800,
+    "compare_at_price": null,
+    "stock": 25,
+    "sku": "",
+    "is_active": true,
+    "is_featured": true,
+    "created_at": "2026-05-02T14:25:23.950Z",
+    "updated_at": "2026-05-02T14:25:23.950Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 8,
+  "fields": {
+    "category": 3,
+    "name": "Wilson Duo Soft+ Golf Balls (Dozen)",
+    "slug": "wilson-duo-soft-dozen",
+    "short_description": "Ultra-low compression 2-piece ball � longest, softest feel available.",
+    "description": "The Wilson Duo Soft+ has the lowest compression rating of any 2-piece ball, delivering a remarkably soft feel and extra distance for moderate swing speeds.\n\nPack: 1 dozen (12 balls)\nConstruction: 2-piece\nCompression: 29",
+    "price": 1800,
+    "compare_at_price": null,
+    "stock": 30,
+    "sku": "",
+    "is_active": true,
+    "is_featured": false,
+    "created_at": "2026-05-02T14:25:23.956Z",
+    "updated_at": "2026-05-02T14:25:23.956Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 9,
+  "fields": {
+    "category": 3,
+    "name": "Golf Glove (Men's, Regular)",
+    "slug": "golf-glove-mens",
+    "short_description": "Cabretta leather palm glove for a secure, natural grip in all conditions.",
+    "description": "Premium cabretta leather palm glove with perforated back panel for breathability. Velcro closure for a snug, adjustable fit.\n\nMaterial: Cabretta leather palm / synthetic back\nSizes available: S, M, L, XL (specify in notes at checkout)",
+    "price": 1200,
+    "compare_at_price": null,
+    "stock": 20,
+    "sku": "",
+    "is_active": true,
+    "is_featured": false,
+    "created_at": "2026-05-02T14:25:23.964Z",
+    "updated_at": "2026-05-02T14:25:23.964Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 10,
+  "fields": {
+    "category": 3,
+    "name": "Golf Divot Tool & Ball Marker Set",
+    "slug": "divot-tool-ball-marker",
+    "short_description": "Stainless steel magnetic divot tool with YEN Golf ball marker.",
+    "description": "Keep the green in perfect condition with this stainless steel magnetic divot repair tool. Includes a YEN Golf branded magnetic ball marker. Compact and clips to glove or belt.\n\nMaterial: Stainless steel\nFinish: Brushed chrome\nIncludes: Divot tool + magnetic ball marker",
+    "price": 800,
+    "compare_at_price": 1200,
+    "stock": 40,
+    "sku": "",
+    "is_active": true,
+    "is_featured": false,
+    "created_at": "2026-05-02T14:25:23.969Z",
+    "updated_at": "2026-05-02T14:25:23.969Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 11,
+  "fields": {
+    "category": 3,
+    "name": "Golf Tee Pack (50 pcs � Mixed Lengths)",
+    "slug": "golf-tee-pack-50",
+    "short_description": "Hardwood tees in 54mm, 70mm, and 83mm lengths � 50 tees per pack.",
+    "description": "Hardwood golf tees in three lengths for every club. The 83mm extra-long tees are ideal for modern large-head drivers; 54mm suits fairway woods and hybrids.\n\nQuantities: 20� 83mm, 20� 70mm, 10� 54mm\nMaterial: Hardwood\nColour: Natural",
+    "price": 350,
+    "compare_at_price": null,
+    "stock": 60,
+    "sku": "",
+    "is_active": true,
+    "is_featured": false,
+    "created_at": "2026-05-02T14:25:23.976Z",
+    "updated_at": "2026-05-02T14:25:23.976Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 12,
+  "fields": {
+    "category": 4,
+    "name": "YEN Golf Polo Shirt",
+    "slug": "yen-golf-polo",
+    "short_description": "Moisture-wicking performance polo with embroidered YEN Golf logo.",
+    "description": "The official YEN Golf polo shirt. Made from 100% moisture-wicking polyester fabric that keeps you cool and dry on the course. Tailored fit with 3-button placket.\n\nMaterial: 100% polyester moisture-wick\nColours: White, Black, Navy (specify in notes)\nSizes: S, M, L, XL, XXL (specify in notes at checkout)",
+    "price": 2500,
+    "compare_at_price": 3500,
+    "stock": 30,
+    "sku": "",
+    "is_active": true,
+    "is_featured": true,
+    "created_at": "2026-05-02T14:25:23.984Z",
+    "updated_at": "2026-05-02T14:25:23.984Z"
+  }
+},
+{
+  "model": "shop.product",
+  "pk": 13,
+  "fields": {
+    "category": 4,
+    "name": "YEN Golf Cap",
+    "slug": "yen-golf-cap",
+    "short_description": "Adjustable structured cap with embroidered YEN Golf logo � one size fits all.",
+    "description": "Show your YEN Golf pride on the course with this premium structured cap. Embroidered YEN Golf logo on front. Adjustable velcro back strap.\n\nMaterial: Cotton twill\nColours: Black, White, Navy\nFit: Adjustable",
+    "price": 1500,
+    "compare_at_price": null,
+    "stock": 35,
+    "sku": "",
+    "is_active": true,
+    "is_featured": false,
+    "created_at": "2026-05-02T14:25:23.989Z",
+    "updated_at": "2026-05-02T14:25:23.989Z"
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 1,
+  "fields": {
+    "product": 1,
+    "image": "shop/products/yen-starter-set.jpg",
+    "alt_text": "YEN Golf Starter Set � Complete 12-Club Package",
+    "is_primary": true,
+    "order": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 2,
+  "fields": {
+    "product": 2,
+    "image": "shop/products/wilson-ultra-xd-driver.jpg",
+    "alt_text": "Wilson Ultra XD 460cc Driver",
+    "is_primary": true,
+    "order": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 3,
+  "fields": {
+    "product": 3,
+    "image": "shop/products/callaway-strata-irons.jpg",
+    "alt_text": "Callaway Strata Iron Set 5�SW",
+    "is_primary": true,
+    "order": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 4,
+  "fields": {
+    "product": 4,
+    "image": "shop/products/odyssey-white-hot-putter.jpg",
+    "alt_text": "Odyssey White Hot Blade Putter",
+    "is_primary": true,
+    "order": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 5,
+  "fields": {
+    "product": 5,
+    "image": "shop/products/yen-golf-stand-bag.jpg",
+    "alt_text": "YEN Golf Stand Bag � 14 Dividers",
+    "is_primary": true,
+    "order": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 6,
+  "fields": {
+    "product": 6,
+    "image": "shop/products/titleist-cart-bag.jpg",
+    "alt_text": "Titleist Cart Bag � 10 Pockets",
+    "is_primary": true,
+    "order": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 7,
+  "fields": {
+    "product": 7,
+    "image": "shop/products/titleist-pro-v1.jpg",
+    "alt_text": "Titleist Pro V1 Golf Balls � Dozen",
+    "is_primary": true,
+    "order": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 8,
+  "fields": {
+    "product": 8,
+    "image": "shop/products/wilson-duo-soft.jpg",
+    "alt_text": "Wilson Duo Soft+ Golf Balls � Dozen",
+    "is_primary": true,
+    "order": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 9,
+  "fields": {
+    "product": 9,
+    "image": "shop/products/golf-glove-mens.jpg",
+    "alt_text": "Men's Cabretta Leather Golf Glove",
+    "is_primary": true,
+    "order": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 10,
+  "fields": {
+    "product": 10,
+    "image": "shop/products/divot-tool-ball-marker.jpg",
+    "alt_text": "Stainless Steel Divot Tool & Ball Marker Set",
+    "is_primary": true,
+    "order": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 11,
+  "fields": {
+    "product": 11,
+    "image": "shop/products/golf-tee-pack.jpg",
+    "alt_text": "Golf Tee Pack � 50 Mixed-Length Hardwood Tees",
+    "is_primary": true,
+    "order": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 12,
+  "fields": {
+    "product": 12,
+    "image": "shop/products/yen-golf-polo.jpg",
+    "alt_text": "YEN Golf Polo Shirt � Moisture-Wicking Performance",
+    "is_primary": true,
+    "order": 1
+  }
+},
+{
+  "model": "shop.productimage",
+  "pk": 13,
+  "fields": {
+    "product": 13,
+    "image": "shop/products/yen-golf-cap.jpg",
+    "alt_text": "YEN Golf Adjustable Cap",
+    "is_primary": true,
+    "order": 1
+  }
+},
+{
+  "model": "shop.deliveryzone",
+  "pk": 1,
+  "fields": {
+    "name": "CBD & City Centre",
+    "charge": 300,
+    "estimated_days": "Same day",
+    "is_active": true,
+    "order": 1
+  }
+},
+{
+  "model": "shop.deliveryzone",
+  "pk": 2,
+  "fields": {
+    "name": "Westlands & Parklands",
+    "charge": 350,
+    "estimated_days": "Same day",
+    "is_active": true,
+    "order": 2
+  }
+},
+{
+  "model": "shop.deliveryzone",
+  "pk": 3,
+  "fields": {
+    "name": "Kilimani & Lavington",
+    "charge": 350,
+    "estimated_days": "Same day",
+    "is_active": true,
+    "order": 3
+  }
+},
+{
+  "model": "shop.deliveryzone",
+  "pk": 4,
+  "fields": {
+    "name": "Ngong Road & Dagoretti",
+    "charge": 400,
+    "estimated_days": "Same day",
+    "is_active": true,
+    "order": 4
+  }
+},
+{
+  "model": "shop.deliveryzone",
+  "pk": 5,
+  "fields": {
+    "name": "Karen & Langata",
+    "charge": 500,
+    "estimated_days": "1�2 days",
+    "is_active": true,
+    "order": 5
+  }
+},
+{
+  "model": "shop.deliveryzone",
+  "pk": 6,
+  "fields": {
+    "name": "Kasarani & Thika Road",
+    "charge": 400,
+    "estimated_days": "Same day",
+    "is_active": true,
+    "order": 6
+  }
+},
+{
+  "model": "shop.deliveryzone",
+  "pk": 7,
+  "fields": {
+    "name": "Eastlands (Buruburu, Donholm)",
+    "charge": 400,
+    "estimated_days": "Same day",
+    "is_active": true,
+    "order": 7
+  }
+},
+{
+  "model": "shop.deliveryzone",
+  "pk": 8,
+  "fields": {
+    "name": "Kiambu Road & Runda",
+    "charge": 300,
+    "estimated_days": "Same day",
+    "is_active": true,
+    "order": 8
+  }
+},
+{
+  "model": "shop.deliveryzone",
+  "pk": 9,
+  "fields": {
+    "name": "Rongai & Ngong Town",
+    "charge": 500,
+    "estimated_days": "1�2 days",
+    "is_active": true,
+    "order": 9
+  }
+},
+{
+  "model": "shop.deliveryzone",
+  "pk": 10,
+  "fields": {
+    "name": "Ruiru & Juja",
+    "charge": 500,
+    "estimated_days": "1�2 days",
+    "is_active": true,
+    "order": 10
+  }
+},
+{
+  "model": "shop.order",
+  "pk": "6ded25df-ba7e-4b9c-98c5-a5c390ef7455",
+  "fields": {
+    "full_name": "Mwangi J",
+    "email": "mwangingangaa@gmail.com",
+    "phone_number": "+254757770889",
+    "delivery_type": "pickup",
+    "delivery_zone": null,
+    "delivery_address": "",
+    "delivery_charge": 0,
+    "subtotal": 48800,
+    "total": 48800,
+    "payment_status": "pending",
+    "paystack_reference": null,
+    "status": "pending",
+    "notes": "",
+    "created_at": "2026-05-02T14:28:39.656Z",
+    "updated_at": "2026-05-02T14:28:39.656Z"
+  }
+},
+{
+  "model": "shop.order",
+  "pk": "b530bf17-d095-4080-ade9-3af6bb49d5c4",
+  "fields": {
+    "full_name": "Mwangi J",
+    "email": "mwangingangaa@gmail.com",
+    "phone_number": "+254757770889",
+    "delivery_type": "pickup",
+    "delivery_zone": null,
+    "delivery_address": "",
+    "delivery_charge": 0,
+    "subtotal": 3800,
+    "total": 3800,
+    "payment_status": "failed",
+    "paystack_reference": "YENGOLF-SHOP-202605151031547321",
+    "status": "pending",
+    "notes": "",
+    "created_at": "2026-05-15T10:31:54.670Z",
+    "updated_at": "2026-05-15T10:32:04.358Z"
+  }
+},
+{
+  "model": "shop.orderitem",
+  "pk": 1,
+  "fields": {
+    "order": "6ded25df-ba7e-4b9c-98c5-a5c390ef7455",
+    "product": 1,
+    "product_name": "YEN Starter Golf Set (Full 12-Club)",
+    "quantity": 1,
+    "unit_price": 45000
+  }
+},
+{
+  "model": "shop.orderitem",
+  "pk": 2,
+  "fields": {
+    "order": "6ded25df-ba7e-4b9c-98c5-a5c390ef7455",
+    "product": 7,
+    "product_name": "Titleist Pro V1 Golf Balls (Dozen)",
+    "quantity": 1,
+    "unit_price": 3800
+  }
+},
+{
+  "model": "shop.orderitem",
+  "pk": 3,
+  "fields": {
+    "order": "b530bf17-d095-4080-ade9-3af6bb49d5c4",
+    "product": 7,
+    "product_name": "Titleist Pro V1 Golf Balls (Dozen)",
+    "quantity": 1,
+    "unit_price": 3800
+  }
+},
+{
+  "model": "core.heroslide",
+  "pk": 1,
+  "fields": {
+    "subtitle": "Kenya's Premier Golf Program",
+    "title": "Learn Golf. Play Golf.",
+    "description": "Join over 2,000 alumni who have transformed their game through the YEN weekend cohort program.",
+    "image": "hero/ChatGPT_Image_May_3_2026_10_35_18_AM.png",
+    "cta_text": "Join Cohort 108",
+    "cta_url": "/cohort-signup/",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "core.heroslide",
+  "pk": 2,
+  "fields": {
+    "subtitle": "YEN Golf Pro Shop",
+    "title": "Equipment for Every Golfer",
+    "description": "Quality clubs, bags and accessories � delivered within Nairobi or collect in-store.",
+    "image": "hero/Gemini_Generated_Image_ad2bxkad2bxkad2b.png",
+    "cta_text": "Shop Now",
+    "cta_url": "/shop/",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "core.heroslide",
+  "pk": 3,
+  "fields": {
+    "subtitle": "Events & Tournaments",
+    "title": "Compete at YEN Golf Events",
+    "description": "Charity classics, corporate days and open tournaments throughout the year.",
+    "image": "hero/ChatGPT_Image_May_3_2026_10_25_24_AM.png",
+    "cta_text": "See Events",
+    "cta_url": "/events/",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "core.testimonial",
+  "pk": 1,
+  "fields": {
+    "name": "Dalphine W.",
+    "quote": "I never thought I would play golf. After eight weekends with YEN Golf at Windsor, I am now hooked. The instructors are patient, the community is warm, and the progress I made was incredible. Highly recommend!",
+    "photo": "",
+    "company": "Marketing Executive, Nairobi",
+    "cohort_number": 105,
+    "is_featured": true,
+    "created_at": "2026-04-29T13:06:20.622Z",
+    "updated_at": "2026-04-29T13:06:20.622Z"
+  }
+},
+{
+  "model": "core.testimonial",
+  "pk": 2,
+  "fields": {
+    "name": "Wairimu K.",
+    "quote": "YEN Golf changed my weekends completely. I joined knowing nothing about golf and left Cohort 104 with real skills and new friends. The structure of the program is excellent � every session builds on the last.",
+    "photo": "",
+    "company": "Entrepreneur, Nairobi",
+    "cohort_number": 104,
+    "is_featured": true,
+    "created_at": "2026-04-29T13:06:20.630Z",
+    "updated_at": "2026-04-29T13:06:20.630Z"
+  }
+},
+{
+  "model": "core.testimonial",
+  "pk": 3,
+  "fields": {
+    "name": "Ismael O.",
+    "quote": "The corporate package was perfect for our team. YEN Golf organized everything seamlessly � the coaching was professional and our team thoroughly enjoyed the experience. We will definitely be back.",
+    "photo": "",
+    "company": "Finance Professional, Nairobi",
+    "cohort_number": 106,
+    "is_featured": true,
+    "created_at": "2026-04-29T13:06:20.640Z",
+    "updated_at": "2026-04-29T13:06:20.640Z"
+  }
+},
+{
+  "model": "core.testimonial",
+  "pk": 4,
+  "fields": {
+    "name": "Barry M.",
+    "quote": "As someone who had tried other golf lessons before, YEN Golf stands out. The cohort format means you learn together, which makes it so much more fun. My handicap dropped significantly after completing the program.",
+    "photo": "",
+    "company": "Engineer, Nairobi",
+    "cohort_number": 103,
+    "is_featured": true,
+    "created_at": "2026-04-29T13:06:20.650Z",
+    "updated_at": "2026-05-03T07:46:15.460Z"
+  }
+},
+{
+  "model": "core.testimonial",
+  "pk": 5,
+  "fields": {
+    "name": "Mary N.",
+    "quote": "I was hesitant about golf being \"for me\" but YEN Golf proved me wrong. The welcoming environment and step-by-step teaching style made all the difference. Now I play every weekend!",
+    "photo": "",
+    "company": "Doctor, Nairobi",
+    "cohort_number": 107,
+    "is_featured": true,
+    "created_at": "2026-04-29T13:06:20.657Z",
+    "updated_at": "2026-05-03T07:46:22.647Z"
+  }
+},
+{
+  "model": "core.testimonial",
+  "pk": 6,
+  "fields": {
+    "name": "Peter O.",
+    "quote": "Golf Park Kenya cohort was fantastic value. The facilities are great, the coaches are knowledgeable, and the price point makes it accessible. YEN Golf is doing amazing work for golf in Kenya.",
+    "photo": "",
+    "company": "Business Owner, Nairobi",
+    "cohort_number": 102,
+    "is_featured": true,
+    "created_at": "2026-04-29T13:06:20.667Z",
+    "updated_at": "2026-05-03T07:47:22.892Z"
+  }
+},
+{
+  "model": "core.quicklink",
+  "pk": 1,
+  "fields": {
+    "title": "Cohort Training",
+    "description": "Join our weekend golf training programs",
+    "image": "",
+    "url": "/cohort-signup/",
+    "button_text": "Learn More",
+    "order": 1,
+    "is_active": true
+  }
+},
+{
+  "model": "core.quicklink",
+  "pk": 2,
+  "fields": {
+    "title": "Foundation",
+    "description": "Support youth golf development in Kenya",
+    "image": "quicklinks/Gemini_Generated_Image_dpjsf2dpjsf2dpjs.png",
+    "url": "/about/",
+    "button_text": "Learn More",
+    "order": 2,
+    "is_active": true
+  }
+},
+{
+  "model": "core.quicklink",
+  "pk": 3,
+  "fields": {
+    "title": "Charity Tournament",
+    "description": "Participate in our fundraising events",
+    "image": "",
+    "url": "/events/",
+    "button_text": "Learn More",
+    "order": 3,
+    "is_active": true
+  }
+},
+{
+  "model": "core.quicklink",
+  "pk": 4,
+  "fields": {
+    "title": "Get Your Handicap",
+    "description": "Official handicap certification program",
+    "image": "",
+    "url": "/packages/handicap/",
+    "button_text": "Learn More",
+    "order": 4,
+    "is_active": true
+  }
+},
+{
+  "model": "core.contactmessage",
+  "pk": 1,
+  "fields": {
+    "name": "Mwangi J",
+    "email": "mwangingangaa@gmail.com",
+    "phone": "0757770889",
+    "subject": "Inquiries",
+    "message": "How do I Join Yen",
+    "is_read": false,
+    "created_at": "2026-05-03T12:21:22.498Z"
+  }
+},
+{
+  "model": "core.sitesettings",
+  "pk": 1,
+  "fields": {
+    "site_name": "YEN Golf",
+    "tagline": "Learn Golf � Play Golf",
+    "logo": "branding/ChatGPT_Image_May_2_2026_08_58_57_PM.png",
+    "favicon": "",
+    "color_primary": "#EC1B24",
+    "color_primary_dark": "#A60E14",
+    "color_accent": "#A9191F",
+    "color_text_dark": "#320204",
+    "color_gold": "#C8A96E",
+    "contact_email": "golf@yenafrica.net",
+    "contact_phone": "+254 740 205 991",
+    "contact_whatsapp": "+254 740 205 991",
+    "contact_address": "Runda Mall, Kiambu Road, Nairobi, Kenya",
+    "facebook_url": "",
+    "twitter_url": "",
+    "instagram_url": "",
+    "linkedin_url": "",
+    "youtube_url": "",
+    "current_cohort_number": 106,
+    "next_cohort_date": null,
+    "welcome_title": "Learn Golf � Play Golf",
+    "welcome_text_1": "YEN Golf is Kenya's premier weekend golf training program. We have taken over 107 cohorts through the fundamentals of golf and into the game they love.",
+    "welcome_text_2": "Our weekend cohorts run at Windsor Golf Hotel and Golf Park Kenya, bringing together beginners and improvers of all backgrounds.",
+    "welcome_text_3": "Join our community of golf enthusiasts and discover why YEN Golf is the trusted choice for golf training in Kenya.",
+    "welcome_image": "home/Screenshot_2026-05-02_205032.png",
+    "welcome_badge": "Cohort 108 � Enrolling Now",
+    "stat_participants": 4000,
+    "stat_tournaments": 40,
+    "stat_cohorts": 107,
+    "stat_years": 8,
+    "cta_title": "Ready to Start Your Golf Journey?",
+    "cta_text": "Join over 4,000 alumni who have learned to play golf through the YEN weekend cohort program.",
+    "about_title": "About YEN Golf",
+    "about_subtitle": "Bringing Golf to Every Kenyan",
+    "about_content": "YEN Africa's golf program was founded with a singular mission: make golf accessible to every Kenyan. Through structured weekend cohorts, world-class coaching, and a warm community, we have grown from a small idea into one of East Africa's most recognized golf development initiatives.",
+    "about_image": "about/Screenshot_2026-05-02_210240.png",
+    "about_mission": "To democratize golf in Kenya by providing affordable, structured, and enjoyable training for all skill levels.",
+    "about_vision": "A Kenya where golf is a sport for everyone � not just the few.",
+    "footer_description": "YEN Golf � Learn Golf, Play Golf. Kenya's premier weekend golf training program.",
+    "footer_copyright": "� 2025 YEN Africa. All rights reserved.",
+    "meta_description": "Join YEN Golf � Kenya's premier weekend golf cohort. Learn from professionals at Windsor Golf Hotel and Golf Park Kenya.",
+    "meta_keywords": "golf training Kenya, YEN Golf, golf academy Nairobi, Windsor Golf Hotel, Golf Park Kenya",
+    "admin_notification_email": "",
+    "firebase_api_key": "",
+    "firebase_project_id": "",
+    "firebase_messaging_sender_id": "",
+    "firebase_app_id": "",
+    "firebase_vapid_key": ""
+  }
+},
+{
+  "model": "core.emailtemplate",
+  "pk": 1,
+  "fields": {
+    "template_type": "cohort_receipt",
+    "subject": "Your YEN Golf Receipt � {reference}",
+    "greeting": "Dear {customer_name},",
+    "intro_text": "Thank you for your payment. Please find your receipt below.",
+    "closing_text": "If you have any questions, please contact us at {contact_email} or call {contact_phone}.",
+    "canva_receipt_url": "",
+    "is_active": true,
+    "updated_at": "2026-05-15T10:23:39.258Z"
+  }
+}
+]

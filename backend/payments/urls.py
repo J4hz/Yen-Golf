@@ -1,11 +1,11 @@
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from .views import PaymentViewSet, paystack_webhook
+from .views import PaymentViewSet, mpesa_callback
 
 router = DefaultRouter()
 router.register(r'payments', PaymentViewSet, basename='payment')
 
 urlpatterns = [
     path('', include(router.urls)),
-    path('payments/paystack/webhook/', paystack_webhook, name='paystack-webhook'),
+    path('payments/mpesa/callback/', mpesa_callback, name='mpesa-callback'),
 ]

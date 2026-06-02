@@ -1,0 +1,5 @@
+# Force LF for shell scripts (Linux servers require LF, not CRLF)
+*.sh text eol=lf
+
+# Auto-detect everything else
+* text=auto

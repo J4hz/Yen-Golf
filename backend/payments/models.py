@@ -45,6 +45,7 @@ class Payment(models.Model):
     phone_number = models.CharField(max_length=20, blank=True)
 
     paystack_reference = models.CharField(max_length=100, unique=True)
+    mpesa_checkout_request_id = models.CharField(max_length=200, blank=True)
 
     status = models.CharField(max_length=20, choices=PAYMENT_STATUS_CHOICES, default='pending')
     raw_response = models.JSONField(default=dict, blank=True)
@@ -57,6 +58,7 @@ class Payment(models.Model):
         ordering = ['-created_at']
         indexes = [
             models.Index(fields=['paystack_reference']),
+            models.Index(fields=['mpesa_checkout_request_id'], name='payments_pa_mpesa_cr_idx'),
             models.Index(fields=['status']),
             models.Index(fields=['payment_type']),
         ]

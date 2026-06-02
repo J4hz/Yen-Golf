@@ -8,6 +8,11 @@ dist/
 build/
 .eggs/
 
+# Django generated
+db.sqlite3
+staticfiles/
+*.log
+
 # Virtual environments
 venv/
 env/

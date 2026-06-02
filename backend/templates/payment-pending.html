@@ -28,31 +28,53 @@
             Please <strong>enter your M-Pesa PIN</strong> to complete the payment.
           </p>
 
-          {% if registration %}
+          <!-- Payment details card -->
+          {% if payment.cohort_registration %}
           <div style="background:var(--color-gray-50);border-radius:var(--radius-md);padding:1.25rem;text-align:left;margin-bottom:1.75rem;font-size:.9rem;">
             <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--color-gray-200);padding-bottom:.6rem;margin-bottom:.6rem;">
               <span style="color:var(--color-gray-500);">Name</span>
-              <strong>{{ registration.full_name }}</strong>
+              <strong>{{ payment.cohort_registration.full_name }}</strong>
             </div>
-            {% if registration.package %}
             <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--color-gray-200);padding-bottom:.6rem;margin-bottom:.6rem;">
               <span style="color:var(--color-gray-500);">Package</span>
-              <strong>{{ registration.package.name }}</strong>
+              <strong>{{ payment.cohort_registration.package.name }}</strong>
             </div>
             <div style="display:flex;justify-content:space-between;">
               <span style="color:var(--color-gray-500);">Amount</span>
-              <strong style="color:var(--color-primary);">KES {{ registration.package.price_kes|floatformat:"0" }}</strong>
+              <strong style="color:var(--color-primary);">KES {{ payment.cohort_registration.package.price_kes|floatformat:"0" }}</strong>
             </div>
-            {% elif registration.tournament %}
+          </div>
+          {% elif payment.tournament_registration %}
+          <div style="background:var(--color-gray-50);border-radius:var(--radius-md);padding:1.25rem;text-align:left;margin-bottom:1.75rem;font-size:.9rem;">
+            <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--color-gray-200);padding-bottom:.6rem;margin-bottom:.6rem;">
+              <span style="color:var(--color-gray-500);">Name</span>
+              <strong>{{ payment.tournament_registration.full_name }}</strong>
+            </div>
             <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--color-gray-200);padding-bottom:.6rem;margin-bottom:.6rem;">
               <span style="color:var(--color-gray-500);">Tournament</span>
-              <strong>{{ registration.tournament.name }}</strong>
+              <strong>{{ payment.tournament_registration.tournament.name }}</strong>
             </div>
             <div style="display:flex;justify-content:space-between;">
               <span style="color:var(--color-gray-500);">Amount</span>
-              <strong style="color:var(--color-primary);">KES {{ registration.tournament.entry_fee|floatformat:"0" }}</strong>
+              <strong style="color:var(--color-primary);">KES {{ payment.tournament_registration.tournament.entry_fee|floatformat:"0" }}</strong>
             </div>
-            {% endif %}
+          </div>
+          {% elif payment.order %}
+          <div style="background:var(--color-gray-50);border-radius:var(--radius-md);padding:1.25rem;text-align:left;margin-bottom:1.75rem;font-size:.9rem;">
+            <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--color-gray-200);padding-bottom:.6rem;margin-bottom:.6rem;">
+              <span style="color:var(--color-gray-500);">Name</span>
+              <strong>{{ payment.order.full_name }}</strong>
+            </div>
+            {% for item in payment.order.items.all %}
+            <div style="display:flex;justify-content:space-between;border-bottom:1px solid var(--color-gray-200);padding-bottom:.6rem;margin-bottom:.6rem;">
+              <span style="color:var(--color-gray-500);">{{ item.product_name }} ×{{ item.quantity }}</span>
+              <span>KES {{ item.line_total|floatformat:"0" }}</span>
+            </div>
+            {% endfor %}
+            <div style="display:flex;justify-content:space-between;">
+              <span style="color:var(--color-gray-500);">Total</span>
+              <strong style="color:var(--color-primary);">KES {{ payment.order.total|floatformat:"0" }}</strong>
+            </div>
           </div>
           {% endif %}
 
@@ -72,7 +94,7 @@
         </div>
       </div>
 
-      <!-- Success state (hidden initially) -->
+      <!-- Success state (shown briefly before redirect) -->
       <div id="state-success" class="card card-lg" style="display:none;">
         <div class="card-body-lg">
           <div style="width:4rem;height:4rem;background:var(--color-primary);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;">
@@ -80,13 +102,13 @@
           </div>
           <h2 style="margin-bottom:.5rem;">Payment Confirmed!</h2>
           <p style="color:var(--color-gray-600);margin-bottom:2rem;">
-            Your payment was received. Your registration is confirmed.
+            Your payment was received. Redirecting you now…
           </p>
-          <a href="{% url 'home' %}" class="btn btn-primary">Go to Home</a>
+          <div style="width:2rem;height:2rem;border:3px solid var(--color-gray-200);border-top-color:var(--color-primary);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto;"></div>
         </div>
       </div>
 
-      <!-- Failed state (hidden initially) -->
+      <!-- Failed state -->
       <div id="state-failed" class="card card-lg" style="display:none;">
         <div class="card-body-lg">
           <div style="width:4rem;height:4rem;background:#fee2e2;border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.5rem;">
@@ -112,9 +134,9 @@
 </style>
 
 <script>
-const STATUS_URL = "{% url 'payment-status-json' reference %}";
-let pollCount = 0;
-const MAX_POLLS = 24; // 2 min at 5s intervals
+var STATUS_URL = "{% url 'payment-status-json' reference %}";
+var pollCount = 0;
+var MAX_POLLS = 24; // 2 min at 5s intervals
 
 function showState(name) {
   ['pending', 'success', 'failed'].forEach(function(s) {
@@ -122,41 +144,42 @@ function showState(name) {
   });
 }
 
+function handle(data) {
+  if (data.is_completed) {
+    showState('success');
+    if (data.redirect_url) {
+      setTimeout(function() { window.location.href = data.redirect_url; }, 1200);
+    }
+  } else if (data.is_failed) {
+    showState('failed');
+  } else {
+    pollCount++;
+    if (pollCount >= MAX_POLLS) {
+      clearInterval(pollInterval);
+      document.getElementById('timer-msg').textContent =
+        'Taking longer than expected. Your registration is saved — we will confirm payment shortly.';
+      document.getElementById('check-btn').textContent = 'Check Again';
+    } else {
+      document.getElementById('timer-msg').textContent =
+        'Still waiting… (' + pollCount + '/' + MAX_POLLS + ' checks)';
+    }
+  }
+}
+
 function checkNow() {
   fetch(STATUS_URL)
     .then(function(r) { return r.json(); })
-    .then(function(data) {
-      if (data.is_completed) {
-        showState('success');
-      } else if (data.is_failed) {
-        showState('failed');
-      } else {
-        pollCount++;
-        if (pollCount >= MAX_POLLS) {
-          document.getElementById('timer-msg').textContent =
-            'Taking longer than expected. Your registration is saved — we will confirm payment shortly.';
-          document.getElementById('check-btn').textContent = 'Check Again';
-        } else {
-          document.getElementById('timer-msg').textContent =
-            'Still waiting… (' + pollCount + '/24 checks)';
-        }
-      }
-    })
+    .then(handle)
     .catch(function() {});
 }
 
-// Auto-poll every 5 seconds
 var pollInterval = setInterval(function() {
-  if (pollCount >= MAX_POLLS) {
-    clearInterval(pollInterval);
-    return;
-  }
+  if (pollCount >= MAX_POLLS) { clearInterval(pollInterval); return; }
   fetch(STATUS_URL)
     .then(function(r) { return r.json(); })
     .then(function(data) {
-      if (data.is_completed) { clearInterval(pollInterval); showState('success'); }
-      else if (data.is_failed) { clearInterval(pollInterval); showState('failed'); }
-      else { pollCount++; }
+      if (data.is_completed || data.is_failed) { clearInterval(pollInterval); }
+      handle(data);
     })
     .catch(function() {});
 }, 5000);

@@ -1,17 +1,16 @@
 import json
 import logging
-from django.contrib import messages
 from django.http import JsonResponse
-from django.shortcuts import render, get_object_or_404, redirect
+from django.shortcuts import render, redirect
+from django.urls import reverse
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 from rest_framework import viewsets, status as drf_status
-from rest_framework.decorators import action, api_view
+from rest_framework.decorators import action
 from rest_framework.response import Response
 
 from .models import Payment
 from .serializers import PaymentSerializer
-from .paystack import PaystackService
 
 logger = logging.getLogger(__name__)
 
@@ -36,91 +35,111 @@ class PaymentViewSet(viewsets.ReadOnlyModelViewSet):
         if not reference:
             return Response({'error': 'reference is required'}, status=drf_status.HTTP_400_BAD_REQUEST)
         try:
-            result = PaystackService.verify(reference)
-            return Response(result)
+            payment = Payment.objects.get(paystack_reference=reference)
+            return Response({
+                'status': payment.status,
+                'is_completed': payment.is_completed,
+                'is_failed': payment.status == 'failed',
+            })
+        except Payment.DoesNotExist:
+            return Response({'error': 'Payment not found'}, status=drf_status.HTTP_404_NOT_FOUND)
         except Exception as e:
             return Response({'error': str(e)}, status=drf_status.HTTP_500_INTERNAL_SERVER_ERROR)
 
 
-# ─── Paystack Webhook ────────────────────────────────────────────────────────
+# ─── M-Pesa STK Push Callback ────────────────────────────────────────────────
 
 @csrf_exempt
 @require_POST
-def paystack_webhook(request):
-    """Receive and verify Paystack event webhooks."""
-    signature = request.headers.get('X-Paystack-Signature', '')
-    if not PaystackService.verify_webhook_signature(request.body, signature):
-        logger.warning('Paystack webhook: invalid signature')
-        return JsonResponse({'status': 'invalid signature'}, status=400)
-
+def mpesa_callback(request):
+    """Receive M-Pesa STK Push result callback from Safaricom."""
     try:
-        event = json.loads(request.body)
+        data = json.loads(request.body)
     except json.JSONDecodeError:
-        return JsonResponse({'status': 'invalid JSON'}, status=400)
-
-    if event.get('event') == 'charge.success':
-        reference = event.get('data', {}).get('reference', '')
-        try:
-            payment = Payment.objects.get(paystack_reference=reference)
-            if payment.status != 'completed':
-                payment.raw_response = event.get('data', {})
-                payment.mark_completed()
-                logger.info(f'Paystack webhook: payment {reference} marked completed')
-        except Payment.DoesNotExist:
-            logger.warning(f'Paystack webhook: payment {reference} not found')
-
-    return JsonResponse({'status': 'ok'})
-
-
-# ─── Paystack Callback (redirect from Paystack after payment) ────────────────
-
-def paystack_callback(request):
-    """
-    Paystack redirects here after payment with ?reference=xxx.
-    Verify the transaction and redirect to the appropriate success/failure page.
-    """
-    reference = request.GET.get('reference') or request.GET.get('trxref')
-    if not reference:
-        messages.error(request, 'Payment reference missing. Please contact us if you were charged.')
-        return redirect('contact')
+        logger.warning('M-Pesa callback: invalid JSON body')
+        return JsonResponse({'ResultCode': 1, 'ResultDesc': 'Invalid JSON'}, status=400)
 
     try:
-        payment = Payment.objects.get(paystack_reference=reference)
+        stk_callback = data['Body']['stkCallback']
+        result_code = stk_callback.get('ResultCode')
+        checkout_request_id = stk_callback.get('CheckoutRequestID', '')
+    except (KeyError, TypeError):
+        logger.warning(f'M-Pesa callback: unexpected structure: {data}')
+        return JsonResponse({'ResultCode': 0, 'ResultDesc': 'Accepted'})
+
+    logger.info(f'M-Pesa callback: CheckoutRequestID={checkout_request_id} ResultCode={result_code}')
+
+    try:
+        payment = Payment.objects.get(mpesa_checkout_request_id=checkout_request_id)
     except Payment.DoesNotExist:
-        messages.error(request, 'Payment record not found. Please contact us.')
-        return redirect('contact')
+        logger.warning(f'M-Pesa callback: no payment found for CheckoutRequestID={checkout_request_id}')
+        return JsonResponse({'ResultCode': 0, 'ResultDesc': 'Accepted'})
 
-    # Only verify if not already completed (handles page refresh)
-    if payment.status != 'completed':
-        result = PaystackService.verify(reference)
-        if result['success']:
-            payment.raw_response = result
-            payment.mark_completed()
-        else:
-            payment.mark_failed()
-            messages.error(request, 'Payment was not completed. Please try again or contact us.')
-            return redirect('contact')
+    if payment.status == 'completed':
+        return JsonResponse({'ResultCode': 0, 'ResultDesc': 'Accepted'})
 
-    # Redirect to the correct success page based on payment type
-    if payment.cohort_registration_id:
-        return redirect('registration-success', pk=payment.cohort_registration_id)
-    if payment.tournament_registration_id:
-        return redirect('tournament-register-success', pk=payment.tournament_registration_id)
-    if payment.order_id:
-        return redirect('shop-order-success', pk=payment.order_id)
+    payment.raw_response = stk_callback
+    payment.save(update_fields=['raw_response', 'updated_at'])
 
-    return redirect('home')
+    if str(result_code) == '0':
+        payment.mark_completed()
+        logger.info(f'M-Pesa callback: payment {checkout_request_id} marked completed')
+    else:
+        payment.mark_failed()
+        logger.info(
+            f'M-Pesa callback: payment {checkout_request_id} failed '
+            f'(ResultCode={result_code}, Desc={stk_callback.get("ResultDesc", "")})'
+        )
+
+    return JsonResponse({'ResultCode': 0, 'ResultDesc': 'Accepted'})
 
 
-# ─── Legacy status JSON (kept for any existing pending screens) ──────────────
+# ─── Payment Pending Page ────────────────────────────────────────────────────
+
+def payment_pending(request):
+    """
+    User-facing waiting screen shown after STK Push is sent.
+    Polls /payment/status/<reference>/ until completed or failed.
+    """
+    reference = request.GET.get('reference', '')
+    if not reference:
+        return redirect('home')
+
+    try:
+        payment = Payment.objects.select_related(
+            'cohort_registration__package',
+            'tournament_registration__tournament',
+            'order',
+        ).get(paystack_reference=reference)
+    except Payment.DoesNotExist:
+        return redirect('home')
+
+    return render(request, 'payment-pending.html', {
+        'reference': reference,
+        'payment': payment,
+    })
+
+
+# ─── Status JSON (polled by payment-pending.html) ───────────────────────────
 
 def payment_status_json(request, reference):
     try:
         payment = Payment.objects.get(paystack_reference=reference)
+
+        redirect_url = None
+        if payment.status == 'completed':
+            if payment.cohort_registration_id:
+                redirect_url = reverse('registration-success', kwargs={'pk': payment.cohort_registration_id})
+            elif payment.tournament_registration_id:
+                redirect_url = reverse('tournament-register-success', kwargs={'pk': payment.tournament_registration_id})
+            elif payment.order_id:
+                redirect_url = reverse('shop-order-success', kwargs={'pk': payment.order_id})
+
         return JsonResponse({
             'status': payment.status,
             'is_completed': payment.status == 'completed',
             'is_failed': payment.status == 'failed',
+            'redirect_url': redirect_url,
         })
     except Payment.DoesNotExist:
         return JsonResponse({'status': 'not_found'}, status=404)

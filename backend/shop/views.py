@@ -172,22 +172,21 @@ def checkout(request):
 
             clear_cart(request)
 
-            # Paystack payment
-            if getattr(settings, 'PAYSTACK_SECRET_KEY', ''):
-                from payments.paystack import PaystackService
+            # M-Pesa STK Push
+            if getattr(settings, 'MPESA_CONSUMER_KEY', ''):
+                from payments.daraja import DarajaService
                 from payments.models import Payment
+                from django.urls import reverse as url_reverse
                 try:
-                    reference = PaystackService.generate_reference('shop')
-                    callback_url = request.build_absolute_uri(reverse('paystack-callback'))
-                    result = PaystackService.initialize(
-                        email=cd['email'],
-                        amount_kes=total,
+                    reference = DarajaService.generate_reference('shop')
+                    base_url = getattr(settings, 'SITE_BASE_URL', 'http://localhost:8000').rstrip('/')
+                    callback_url = f'{base_url}/api/payments/mpesa/callback/'
+                    result = DarajaService.stk_push(
+                        phone=cd['phone_number'],
+                        amount=total,
                         reference=reference,
+                        description='YEN Pro Shop',
                         callback_url=callback_url,
-                        metadata={
-                            'payment_type': 'shop',
-                            'order_id': str(order.id),
-                        },
                     )
                     if result['success']:
                         Payment.objects.create(
@@ -195,15 +194,16 @@ def checkout(request):
                             amount_kes=total,
                             phone_number=cd['phone_number'],
                             paystack_reference=reference,
+                            mpesa_checkout_request_id=result['checkout_request_id'],
                             order=order,
                         )
                         order.paystack_reference = reference
                         order.payment_status = 'processing'
                         order.save(update_fields=['paystack_reference', 'payment_status', 'updated_at'])
-                        return redirect(result['authorization_url'])
+                        return redirect(f"{url_reverse('payment-pending')}?reference={reference}")
                 except Exception as e:
                     import logging
-                    logging.getLogger(__name__).warning(f'Paystack init failed: {e}')
+                    logging.getLogger(__name__).warning(f'Daraja STK Push failed: {e}')
 
             try:
                 from core.email import send_receipt_order, notify_order_placed

@@ -114,22 +114,19 @@ def tournament_register(request, pk):
             tournament.current_participants += 1
             tournament.save(update_fields=['current_participants'])
 
-            if getattr(settings, 'PAYSTACK_SECRET_KEY', ''):
-                from payments.paystack import PaystackService
+            if getattr(settings, 'MPESA_CONSUMER_KEY', ''):
+                from payments.daraja import DarajaService
                 from payments.models import Payment
                 try:
-                    reference = PaystackService.generate_reference('tournament')
-                    callback_url = request.build_absolute_uri(reverse('paystack-callback'))
-                    result = PaystackService.initialize(
-                        email=reg.email,
-                        amount_kes=tournament.entry_fee,
+                    reference = DarajaService.generate_reference('tournament')
+                    base_url = getattr(settings, 'SITE_BASE_URL', 'http://localhost:8000').rstrip('/')
+                    callback_url = f'{base_url}/api/payments/mpesa/callback/'
+                    result = DarajaService.stk_push(
+                        phone=reg.phone_number,
+                        amount=tournament.entry_fee,
                         reference=reference,
+                        description='Golf Event',
                         callback_url=callback_url,
-                        metadata={
-                            'payment_type': 'tournament',
-                            'registration_id': str(reg.pk),
-                            'tournament': tournament.name,
-                        },
                     )
                     if result['success']:
                         Payment.objects.create(
@@ -137,15 +134,16 @@ def tournament_register(request, pk):
                             amount_kes=tournament.entry_fee,
                             phone_number=reg.phone_number,
                             paystack_reference=reference,
+                            mpesa_checkout_request_id=result['checkout_request_id'],
                             tournament_registration=reg,
                         )
                         reg.paystack_reference = reference
                         reg.payment_status = 'processing'
                         reg.save(update_fields=['paystack_reference', 'payment_status'])
-                        return redirect(result['authorization_url'])
+                        return redirect(f"{reverse('payment-pending')}?reference={reference}")
                 except Exception as e:
                     import logging
-                    logging.getLogger(__name__).warning(f'Paystack init failed: {e}')
+                    logging.getLogger(__name__).warning(f'Daraja STK Push failed: {e}')
 
             return redirect('tournament-register-success', pk=reg.pk)
     else:
