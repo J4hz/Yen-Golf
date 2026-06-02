@@ -234,7 +234,7 @@
   "model": "tournaments.tournament",
   "pk": 2,
   "fields": {
-    "name": "Corporate Golf Day — Q3 2025",
+    "name": "Corporate Golf Day â€” Q3 2025",
     "description": "A scramble format corporate golf day for teams of four. Perfect for client entertainment and team building. Includes breakfast, range warm-up, and networking lunch. Sponsored by WIN Group.",
     "date": "2025-09-27",
     "location": "Golf Park Kenya, Nairobi",
@@ -288,7 +288,7 @@
   "model": "tournaments.tournament",
   "pk": 4,
   "fields": {
-    "name": "Corporate Golf Day — Q3 2026",
+    "name": "Corporate Golf Day â€” Q3 2026",
     "description": "A scramble format corporate golf day for teams of four. Perfect for client entertainment and team building. Includes breakfast, range warm-up, and networking lunch. Sponsored by WIN Group.",
     "date": "2026-09-26",
     "location": "Golf Park Kenya, Nairobi",
@@ -655,8 +655,8 @@
     "category": 1,
     "name": "YEN Starter Golf Set (Full 12-Club)",
     "slug": "yen-starter-golf-set",
-    "short_description": "Complete beginner set — driver, irons, putter, and bag included.",
-    "description": "The official YEN Golf starter set used in our cohort training programs. Includes a 460cc driver, 3-wood, 5-wood, 4–9 irons, pitching wedge, sand wedge, and a mallet putter — all in a lightweight stand bag.\n\nIdeal for: Cohort participants and beginners starting their golf journey.\n\nShaft: Steel (regular flex available on request)\nGrip: Standard rubber grips\nBag: Included — lightweight stand bag with 3 pockets",
+    "short_description": "Complete beginner set â€” driver, irons, putter, and bag included.",
+    "description": "The official YEN Golf starter set used in our cohort training programs. Includes a 460cc driver, 3-wood, 5-wood, 4â€“9 irons, pitching wedge, sand wedge, and a mallet putter â€” all in a lightweight stand bag.\n\nIdeal for: Cohort participants and beginners starting their golf journey.\n\nShaft: Steel (regular flex available on request)\nGrip: Standard rubber grips\nBag: Included â€” lightweight stand bag with 3 pockets",
     "price": 45000,
     "compare_at_price": 55000,
     "stock": 8,
@@ -675,7 +675,7 @@
     "name": "Wilson Ultra XD Driver",
     "slug": "wilson-ultra-xd-driver",
     "short_description": "460cc titanium driver for maximum distance off the tee.",
-    "description": "The Wilson Ultra XD Driver features a 460cc titanium head and a lightweight graphite shaft for explosive distance. The oversized face increases the sweet spot, forgiving off-centre hits.\n\nLoft: 10.5°\nShaft: Graphite, Regular Flex\nHandedness: Right-handed",
+    "description": "The Wilson Ultra XD Driver features a 460cc titanium head and a lightweight graphite shaft for explosive distance. The oversized face increases the sweet spot, forgiving off-centre hits.\n\nLoft: 10.5Â°\nShaft: Graphite, Regular Flex\nHandedness: Right-handed",
     "price": 12500,
     "compare_at_price": null,
     "stock": 5,
@@ -693,7 +693,7 @@
     "category": 1,
     "name": "Callaway Strata Iron Set (5-SW)",
     "slug": "callaway-strata-iron-set",
-    "short_description": "Wide-sole irons with deep undercut cavity — ideal for high handicappers.",
+    "short_description": "Wide-sole irons with deep undercut cavity â€” ideal for high handicappers.",
     "description": "The Callaway Strata iron set (5-iron through Sand Wedge) delivers maximum forgiveness through a wide sole and deep undercut cavity. Consistent distance and easy launch for beginners and improvers.\n\nIncluded: 5, 6, 7, 8, 9 irons + Pitching Wedge + Sand Wedge\nShaft: Steel, Regular\nGrip: Standard",
     "price": 18000,
     "compare_at_price": 22000,
@@ -731,7 +731,7 @@
     "category": 2,
     "name": "YEN Golf Stand Bag",
     "slug": "yen-golf-stand-bag",
-    "short_description": "Lightweight 14-divider stand bag with dual straps — branded YEN Golf.",
+    "short_description": "Lightweight 14-divider stand bag with dual straps â€” branded YEN Golf.",
     "description": "The official YEN Golf branded stand bag. 14 full-length dividers keep clubs organised and protected. Dual shoulder straps distribute weight evenly. Includes 5 pockets, umbrella holder, and glove attachment.\n\nWeight: 2.3 kg\nColour: Black/Red\nPockets: 5 (including insulated cooler pocket)",
     "price": 9500,
     "compare_at_price": 12000,
@@ -788,7 +788,7 @@
     "category": 3,
     "name": "Wilson Duo Soft+ Golf Balls (Dozen)",
     "slug": "wilson-duo-soft-dozen",
-    "short_description": "Ultra-low compression 2-piece ball — longest, softest feel available.",
+    "short_description": "Ultra-low compression 2-piece ball â€” longest, softest feel available.",
     "description": "The Wilson Duo Soft+ has the lowest compression rating of any 2-piece ball, delivering a remarkably soft feel and extra distance for moderate swing speeds.\n\nPack: 1 dozen (12 balls)\nConstruction: 2-piece\nCompression: 29",
     "price": 1800,
     "compare_at_price": null,
@@ -843,10 +843,10 @@
   "pk": 11,
   "fields": {
     "category": 3,
-    "name": "Golf Tee Pack (50 pcs — Mixed Lengths)",
+    "name": "Golf Tee Pack (50 pcs â€” Mixed Lengths)",
     "slug": "golf-tee-pack-50",
-    "short_description": "Hardwood tees in 54mm, 70mm, and 83mm lengths — 50 tees per pack.",
-    "description": "Hardwood golf tees in three lengths for every club. The 83mm extra-long tees are ideal for modern large-head drivers; 54mm suits fairway woods and hybrids.\n\nQuantities: 20× 83mm, 20× 70mm, 10× 54mm\nMaterial: Hardwood\nColour: Natural",
+    "short_description": "Hardwood tees in 54mm, 70mm, and 83mm lengths â€” 50 tees per pack.",
+    "description": "Hardwood golf tees in three lengths for every club. The 83mm extra-long tees are ideal for modern large-head drivers; 54mm suits fairway woods and hybrids.\n\nQuantities: 20Ã— 83mm, 20Ã— 70mm, 10Ã— 54mm\nMaterial: Hardwood\nColour: Natural",
     "price": 350,
     "compare_at_price": null,
     "stock": 60,
@@ -883,7 +883,7 @@
     "category": 4,
     "name": "YEN Golf Cap",
     "slug": "yen-golf-cap",
-    "short_description": "Adjustable structured cap with embroidered YEN Golf logo — one size fits all.",
+    "short_description": "Adjustable structured cap with embroidered YEN Golf logo â€” one size fits all.",
     "description": "Show your YEN Golf pride on the course with this premium structured cap. Embroidered YEN Golf logo on front. Adjustable velcro back strap.\n\nMaterial: Cotton twill\nColours: Black, White, Navy\nFit: Adjustable",
     "price": 1500,
     "compare_at_price": null,
@@ -901,7 +901,7 @@
   "fields": {
     "product": 1,
     "image": "shop/products/yen-starter-set.jpg",
-    "alt_text": "YEN Golf Starter Set — Complete 12-Club Package",
+    "alt_text": "YEN Golf Starter Set â€” Complete 12-Club Package",
     "is_primary": true,
     "order": 1
   }
@@ -923,7 +923,7 @@
   "fields": {
     "product": 3,
     "image": "shop/products/callaway-strata-irons.jpg",
-    "alt_text": "Callaway Strata Iron Set 5–SW",
+    "alt_text": "Callaway Strata Iron Set 5â€“SW",
     "is_primary": true,
     "order": 1
   }
@@ -945,7 +945,7 @@
   "fields": {
     "product": 5,
     "image": "shop/products/yen-golf-stand-bag.jpg",
-    "alt_text": "YEN Golf Stand Bag — 14 Dividers",
+    "alt_text": "YEN Golf Stand Bag â€” 14 Dividers",
     "is_primary": true,
     "order": 1
   }
@@ -956,7 +956,7 @@
   "fields": {
     "product": 6,
     "image": "shop/products/titleist-cart-bag.jpg",
-    "alt_text": "Titleist Cart Bag — 10 Pockets",
+    "alt_text": "Titleist Cart Bag â€” 10 Pockets",
     "is_primary": true,
     "order": 1
   }
@@ -967,7 +967,7 @@
   "fields": {
     "product": 7,
     "image": "shop/products/titleist-pro-v1.jpg",
-    "alt_text": "Titleist Pro V1 Golf Balls — Dozen",
+    "alt_text": "Titleist Pro V1 Golf Balls â€” Dozen",
     "is_primary": true,
     "order": 1
   }
@@ -978,7 +978,7 @@
   "fields": {
     "product": 8,
     "image": "shop/products/wilson-duo-soft.jpg",
-    "alt_text": "Wilson Duo Soft+ Golf Balls — Dozen",
+    "alt_text": "Wilson Duo Soft+ Golf Balls â€” Dozen",
     "is_primary": true,
     "order": 1
   }
@@ -1011,7 +1011,7 @@
   "fields": {
     "product": 11,
     "image": "shop/products/golf-tee-pack.jpg",
-    "alt_text": "Golf Tee Pack — 50 Mixed-Length Hardwood Tees",
+    "alt_text": "Golf Tee Pack â€” 50 Mixed-Length Hardwood Tees",
     "is_primary": true,
     "order": 1
   }
@@ -1022,7 +1022,7 @@
   "fields": {
     "product": 12,
     "image": "shop/products/yen-golf-polo.jpg",
-    "alt_text": "YEN Golf Polo Shirt — Moisture-Wicking Performance",
+    "alt_text": "YEN Golf Polo Shirt â€” Moisture-Wicking Performance",
     "is_primary": true,
     "order": 1
   }
@@ -1088,7 +1088,7 @@
   "fields": {
     "name": "Karen & Langata",
     "charge": 500,
-    "estimated_days": "1–2 days",
+    "estimated_days": "1â€“2 days",
     "is_active": true,
     "order": 5
   }
@@ -1132,7 +1132,7 @@
   "fields": {
     "name": "Rongai & Ngong Town",
     "charge": 500,
-    "estimated_days": "1–2 days",
+    "estimated_days": "1â€“2 days",
     "is_active": true,
     "order": 9
   }
@@ -1143,7 +1143,7 @@
   "fields": {
     "name": "Ruiru & Juja",
     "charge": 500,
-    "estimated_days": "1–2 days",
+    "estimated_days": "1â€“2 days",
     "is_active": true,
     "order": 10
   }
@@ -1243,7 +1243,7 @@
   "fields": {
     "subtitle": "YEN Golf Pro Shop",
     "title": "Equipment for Every Golfer",
-    "description": "Quality clubs, bags and accessories — delivered within Nairobi or collect in-store.",
+    "description": "Quality clubs, bags and accessories â€” delivered within Nairobi or collect in-store.",
     "image": "hero/Gemini_Generated_Image_ad2bxkad2bxkad2b.png",
     "cta_text": "Shop Now",
     "cta_url": "/shop/",
@@ -1284,7 +1284,7 @@
   "pk": 2,
   "fields": {
     "name": "Wairimu K.",
-    "quote": "YEN Golf changed my weekends completely. I joined knowing nothing about golf and left Cohort 104 with real skills and new friends. The structure of the program is excellent — every session builds on the last.",
+    "quote": "YEN Golf changed my weekends completely. I joined knowing nothing about golf and left Cohort 104 with real skills and new friends. The structure of the program is excellent â€” every session builds on the last.",
     "photo": "",
     "company": "Entrepreneur, Nairobi",
     "cohort_number": 104,
@@ -1298,7 +1298,7 @@
   "pk": 3,
   "fields": {
     "name": "Ismael O.",
-    "quote": "The corporate package was perfect for our team. YEN Golf organized everything seamlessly — the coaching was professional and our team thoroughly enjoyed the experience. We will definitely be back.",
+    "quote": "The corporate package was perfect for our team. YEN Golf organized everything seamlessly â€” the coaching was professional and our team thoroughly enjoyed the experience. We will definitely be back.",
     "photo": "",
     "company": "Finance Professional, Nairobi",
     "cohort_number": 106,
@@ -1419,7 +1419,7 @@
   "pk": 1,
   "fields": {
     "site_name": "YEN Golf",
-    "tagline": "Learn Golf — Play Golf",
+    "tagline": "Learn Golf â€” Play Golf",
     "logo": "branding/ChatGPT_Image_May_2_2026_08_58_57_PM.png",
     "favicon": "",
     "color_primary": "#EC1B24",
@@ -1438,12 +1438,12 @@
     "youtube_url": "",
     "current_cohort_number": 106,
     "next_cohort_date": null,
-    "welcome_title": "Learn Golf — Play Golf",
+    "welcome_title": "Learn Golf â€” Play Golf",
     "welcome_text_1": "YEN Golf is Kenya's premier weekend golf training program. We have taken over 107 cohorts through the fundamentals of golf and into the game they love.",
     "welcome_text_2": "Our weekend cohorts run at Windsor Golf Hotel and Golf Park Kenya, bringing together beginners and improvers of all backgrounds.",
     "welcome_text_3": "Join our community of golf enthusiasts and discover why YEN Golf is the trusted choice for golf training in Kenya.",
     "welcome_image": "home/Screenshot_2026-05-02_205032.png",
-    "welcome_badge": "Cohort 108 — Enrolling Now",
+    "welcome_badge": "Cohort 108 â€” Enrolling Now",
     "stat_participants": 4000,
     "stat_tournaments": 40,
     "stat_cohorts": 107,
@@ -1455,10 +1455,10 @@
     "about_content": "YEN Africa's golf program was founded with a singular mission: make golf accessible to every Kenyan. Through structured weekend cohorts, world-class coaching, and a warm community, we have grown from a small idea into one of East Africa's most recognized golf development initiatives.",
     "about_image": "about/Screenshot_2026-05-02_210240.png",
     "about_mission": "To democratize golf in Kenya by providing affordable, structured, and enjoyable training for all skill levels.",
-    "about_vision": "A Kenya where golf is a sport for everyone — not just the few.",
-    "footer_description": "YEN Golf — Learn Golf, Play Golf. Kenya's premier weekend golf training program.",
-    "footer_copyright": "© 2025 YEN Africa. All rights reserved.",
-    "meta_description": "Join YEN Golf — Kenya's premier weekend golf cohort. Learn from professionals at Windsor Golf Hotel and Golf Park Kenya.",
+    "about_vision": "A Kenya where golf is a sport for everyone â€” not just the few.",
+    "footer_description": "YEN Golf â€” Learn Golf, Play Golf. Kenya's premier weekend golf training program.",
+    "footer_copyright": "Â© 2025 YEN Africa. All rights reserved.",
+    "meta_description": "Join YEN Golf â€” Kenya's premier weekend golf cohort. Learn from professionals at Windsor Golf Hotel and Golf Park Kenya.",
     "meta_keywords": "golf training Kenya, YEN Golf, golf academy Nairobi, Windsor Golf Hotel, Golf Park Kenya",
     "admin_notification_email": ""
   }
@@ -1468,7 +1468,7 @@
   "pk": 1,
   "fields": {
     "template_type": "cohort_receipt",
-    "subject": "Your YEN Golf Receipt — {reference}",
+    "subject": "Your YEN Golf Receipt â€” {reference}",
     "greeting": "Dear {customer_name},",
     "intro_text": "Thank you for your payment. Please find your receipt below.",
     "closing_text": "If you have any questions, please contact us at {contact_email} or call {contact_phone}.",
