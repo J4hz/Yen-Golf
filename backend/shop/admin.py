@@ -53,8 +53,8 @@ class ProductAdmin(ModelAdmin):
     def price_col(self, obj):
         if obj.on_sale:
             return format_html(
-                'KES {:,} <s style="color:#9ca3af;font-size:.85em">KES {:,}</s>',
-                obj.price, obj.compare_at_price,
+                'KES {} <s style="color:#9ca3af;font-size:.85em">KES {}</s>',
+                f'{obj.price:,}', f'{obj.compare_at_price:,}',
             )
         return f"KES {obj.price:,}"
     price_col.short_description = 'Price'
