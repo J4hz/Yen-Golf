@@ -277,8 +277,12 @@ if CLOUDINARY_URL:
         'CLOUD_NAME': _parsed.hostname,
         'API_KEY': _parsed.username,
         'API_SECRET': _parsed.password,
+        'PREFIX': '',
     }
-    DEFAULT_FILE_STORAGE = 'cloudinary_storage.storage.MediaCloudinaryStorage'
+    STORAGES = {
+        'default': {'BACKEND': 'cloudinary_storage.storage.MediaCloudinaryStorage'},
+        'staticfiles': {'BACKEND': 'whitenoise.storage.CompressedManifestStaticFilesStorage'},
+    }
 
 # Email configuration
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
