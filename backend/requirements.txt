@@ -8,6 +8,7 @@ psycopg2-binary>=2.9.12
 django-unfold==0.93.0
 python-dotenv==1.0.0
 requests>=2.34
+firebase-admin==6.4.0
 dj-database-url>=2.1.0
 django-cloudinary-storage>=0.3.0
 cloudinary>=1.36
